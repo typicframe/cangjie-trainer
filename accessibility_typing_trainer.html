@@ -125,7 +125,7 @@
             max-width: 42rem; /* same as welcome max-w-2xl */
             width: 100%;
             padding: 0;
-            gap: 0.65rem;
+            gap: 0.75rem;
             box-shadow: none;
             align-items: stretch;
             align-self: center;
@@ -147,10 +147,10 @@
         }
         .kq-map-head h2 {
             margin: 0;
-            font-size: 1.35rem;
+            font-size: 1.4rem;
             font-weight: 900;
             color: #facc15;
-            letter-spacing: 0.04em;
+            letter-spacing: 0.06em;
             text-align: center;
             justify-self: center;
         }
@@ -158,222 +158,179 @@
             border: 2px solid #fff;
             background: #000;
             color: #fff;
-            border-radius: 4px;
+            border-radius: 6px;
             padding: 0.45rem 0.75rem;
             font-weight: 700;
             font-size: 0.85rem;
             justify-self: start;
         }
         .kq-map-progress {
-            font-size: 0.85rem;
+            font-size: 0.9rem;
             color: #a3a3a3;
             justify-self: end;
             text-align: right;
+            font-weight: 700;
         }
-        .kq-map-legend {
+        .kq-map-camp {
+            margin-top: 0.75rem;
+            padding-top: 0.7rem;
+            border-top: 1px solid #333;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.65rem 1rem;
-            margin: 0.7rem 0 0;
-            padding: 0.55rem 0.65rem;
-            border: 2px solid #404040;
-            border-radius: 4px;
-            background: #0a0a0a;
+            gap: 0.75rem;
+            align-items: flex-start;
         }
-        .kq-map-legend span {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.75rem;
-            color: #d4d4d4;
-            font-weight: 600;
-        }
-        .kq-leg-dot {
-            width: 0.85rem;
-            height: 0.85rem;
-            border: 2px solid #fff;
-            background: #000;
+        .kq-map-camp-mark {
             flex-shrink: 0;
-            clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+            width: 2.4rem;
+            height: 2.4rem;
+            border: 2px solid #fb923c;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            color: #fb923c;
+            font-weight: 900;
+            font-size: 0.75rem;
         }
-        .kq-leg-dot.available { box-shadow: inset 0 0 0 3px #000; background: #facc15; }
-        .kq-leg-dot.cleared { background: #facc15; border-color: #facc15; }
-        .kq-leg-dot.boss { border-color: #f87171; background: #450a0a; }
         #map-open-banner {
-            margin: 0.55rem 0 0;
-            color: #4ade80;
+            margin: 0;
+            color: #86efac;
             font-weight: 700;
             font-size: 0.88rem;
-            text-align: center;
-            line-height: 1.4;
+            text-align: left;
+            line-height: 1.45;
         }
         .kq-chapter {
             width: 100%;
-            padding: 0.85rem 0.75rem 1rem;
-            background:
-                linear-gradient(180deg, rgba(255,255,255,0.04), transparent 40%),
-                repeating-linear-gradient(0deg, transparent 0 11px, rgba(255,255,255,0.03) 11px 12px),
-                #050505;
+            position: relative;
         }
-        .kq-region-plate {
+        .kq-chapter-head {
             display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            margin: 0 0 0.75rem;
-            padding: 0.45rem 0.75rem;
+            gap: 0.85rem;
+            align-items: flex-start;
+            margin-bottom: 0.75rem;
+        }
+        .kq-chapter-sprite {
+            flex-shrink: 0;
+            width: 4.5rem;
+            height: 4.5rem;
             border: 2px solid #fff;
-            background: #111;
-            clip-path: polygon(0.6rem 0, calc(100% - 0.6rem) 0, 100% 50%, calc(100% - 0.6rem) 100%, 0.6rem 100%, 0 50%);
+            border-radius: 8px;
+            background:
+                repeating-linear-gradient(90deg, #163016 0 8px, #0f220f 8px 16px),
+                #0a140a;
+            display: grid;
+            place-items: center;
+            image-rendering: pixelated;
+            overflow: hidden;
         }
-        .kq-region-plate h3 {
-            margin: 0;
+        .kq-chapter-sprite svg {
+            width: 3.4rem;
+            height: auto;
+            image-rendering: pixelated;
+        }
+        .kq-chapter-copy { min-width: 0; flex: 1; }
+        .kq-chapter-title {
             color: #facc15;
-            font-size: 1rem;
+            font-size: 1.12rem;
             font-weight: 900;
-            letter-spacing: 0.03em;
-        }
-        .kq-region-plate .meta {
-            color: #a3a3a3;
-            font-size: 0.78rem;
-            font-weight: 700;
-            white-space: nowrap;
+            margin: 0 0 0.3rem;
+            letter-spacing: 0.02em;
         }
         .kq-chapter-desc {
             color: #d4d4d4;
-            font-size: 0.85rem;
-            margin: 0 0 0.85rem;
+            font-size: 0.88rem;
+            margin: 0 0 0.4rem;
             line-height: 1.45;
-            text-align: center;
         }
-        .kq-stage-path {
+        .kq-chapter-meta {
+            color: #a3a3a3;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        .kq-stage-list {
             display: flex;
             flex-direction: column;
-            align-items: center;
             gap: 0;
-            padding: 0.15rem 0.25rem;
         }
-        .kq-path-seg {
-            width: 3px;
-            height: 1.1rem;
-            background: repeating-linear-gradient(
-                180deg,
-                #525252 0 4px,
-                transparent 4px 8px
-            );
-            flex-shrink: 0;
+        .kq-stage-path {
+            width: 2px;
+            height: 0.55rem;
+            margin: 0.05rem 0 0.05rem 1.15rem;
+            background: linear-gradient(#525252, #737373);
+            border-radius: 1px;
         }
-        .kq-path-seg.open {
-            background: #facc15;
-            width: 4px;
-            height: 1.15rem;
-        }
-        .kq-stage-node {
+        .kq-stage-btn {
             width: 100%;
-            max-width: 22rem;
-            display: grid;
-            grid-template-columns: 3.1rem 1fr auto;
+            display: flex;
+            justify-content: space-between;
             align-items: center;
             gap: 0.65rem;
             text-align: left;
-            border: 0;
-            background: transparent;
-            color: #fff;
-            padding: 0.15rem 0.2rem;
-            cursor: pointer;
-            font-weight: 700;
-        }
-        .kq-stage-node:hover .kq-node-info {
-            border-color: #facc15;
-            filter: brightness(1.12);
-        }
-        .kq-node-mark {
-            width: 2.55rem;
-            height: 2.55rem;
-            border: 3px solid #fff;
-            background: #000;
-            display: grid;
-            place-items: center;
-            clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
-            flex-shrink: 0;
-            position: relative;
-        }
-        .kq-node-mark::after {
-            content: '';
-            width: 0.45rem;
-            height: 0.45rem;
-            background: #facc15;
-            border-radius: 1px;
-        }
-        .kq-stage-node.cleared .kq-node-mark {
-            background: #facc15;
-            border-color: #fff;
-        }
-        .kq-stage-node.cleared .kq-node-mark::after { display: none; }
-        .kq-stage-node.perfect .kq-node-mark {
-            box-shadow:
-                -5px -5px 0 -2px #facc15,
-                5px -5px 0 -2px #facc15,
-                -5px 5px 0 -2px #facc15,
-                5px 5px 0 -2px #facc15;
-        }
-        .kq-stage-node.boss .kq-node-mark {
-            border-color: #f87171;
-            background: #1a0505;
-        }
-        .kq-stage-node.boss.cleared .kq-node-mark {
-            background: #f87171;
-            border-color: #fecaca;
-        }
-        .kq-node-info {
-            min-width: 0;
             border: 2px solid #fff;
             background: #000;
-            border-radius: 4px;
-            padding: 0.45rem 0.65rem;
+            color: #fff;
+            border-radius: 8px;
+            padding: 0.72rem 0.9rem;
+            font-weight: 700;
+            position: relative;
         }
-        .kq-node-info .sid {
-            color: #facc15;
-            margin-right: 0.3rem;
-            font-size: 0.85rem;
-        }
-        .kq-node-info .label {
-            display: block;
-            font-size: 0.95rem;
-            line-height: 1.25;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .kq-node-info .sub {
-            display: block;
-            margin-top: 0.15rem;
-            font-size: 0.72rem;
+        .kq-stage-btn:hover:not(:disabled) { filter: brightness(1.15); }
+        .kq-stage-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
             color: #a3a3a3;
-            font-weight: 600;
         }
-        .kq-stage-node.cleared .kq-node-info .sid { color: #4ade80; }
-        .kq-stage-node.boss .kq-node-info { border-color: #f87171; }
-        .kq-node-badge {
-            font-size: 0.72rem;
-            font-weight: 800;
+        .kq-stage-main {
+            display: flex;
+            align-items: baseline;
+            gap: 0.45rem;
+            min-width: 0;
+            flex-wrap: wrap;
+        }
+        .kq-stage-btn .sid {
             color: #facc15;
-            border: 2px solid #525252;
-            background: #0a0a0a;
-            border-radius: 3px;
-            padding: 0.3rem 0.4rem;
-            white-space: nowrap;
-            min-width: 3.6rem;
-            text-align: center;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            flex-shrink: 0;
         }
-        .kq-stage-node.cleared .kq-node-badge {
-            color: #4ade80;
+        .kq-stage-btn .kq-stage-label {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #fff;
+        }
+        .kq-stage-btn .kq-stage-num {
+            color: #737373;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-right: 0.15rem;
+        }
+        .kq-stage-btn.cleared {
             border-color: #4ade80;
         }
-        .kq-stage-node.boss .kq-node-badge {
-            color: #fecaca;
-            border-color: #f87171;
+        .kq-stage-btn.cleared .sid { color: #4ade80; }
+        .kq-stage-btn.boss { border-color: #f87171; }
+        .kq-stage-btn.boss .sid { color: #f87171; }
+        .kq-stage-status {
+            flex-shrink: 0;
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: #facc15;
+            border: 1px solid currentColor;
+            border-radius: 999px;
+            padding: 0.18rem 0.55rem;
+            line-height: 1.2;
+        }
+        .kq-stage-btn.cleared .kq-stage-status {
+            color: #4ade80;
+        }
+        .kq-stage-btn.boss .kq-stage-status {
+            color: #f87171;
+        }
+        .kq-map-hint {
+            color: #737373;
+            font-size: 0.8rem;
+            text-align: center;
+            margin: 0.15rem 0 0;
         }
         button:hover { filter: brightness(1.12); }
         .hover\:border-yellow-400:hover { border-color: #f59e0b; }
@@ -568,7 +525,7 @@
             background: transparent !important;
             border: 0;
             border-radius: 0;
-            gap: 0.55rem;
+            gap: 0.7rem;
             max-width: 26rem;
             width: 100%;
             padding: 0.35rem;
@@ -578,142 +535,131 @@
             width: 100%;
             background: #000;
             border: 2px solid #fff;
-            border-radius: 8px;
-            padding: 0.7rem 0.85rem;
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+            position: relative;
+            box-shadow: inset 0 0 0 3px #000, inset 0 0 0 4px rgba(255,255,255,0.55);
         }
-        .kq-hud-top {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 0.7rem;
-            align-items: center;
-        }
-        .kq-portrait {
-            width: 3.1rem;
-            height: 3.1rem;
-            border: 2px solid #fff;
-            background:
-                linear-gradient(135deg, #27272a 25%, transparent 25%) -4px 0 / 8px 8px,
-                linear-gradient(225deg, #27272a 25%, transparent 25%) -4px 0 / 8px 8px,
-                linear-gradient(315deg, #27272a 25%, transparent 25%) 0 0 / 8px 8px,
-                linear-gradient(45deg, #27272a 25%, #111 25%) 0 0 / 8px 8px;
-            display: grid;
-            place-items: center;
-            font-size: 1.35rem;
-            font-weight: 900;
+        .kq-panel-tag {
+            position: absolute;
+            top: -0.55rem;
+            left: 0.85rem;
+            background: #000;
             color: #facc15;
-            flex-shrink: 0;
-            image-rendering: pixelated;
+            font-size: 0.72rem;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            padding: 0 0.35rem;
+            z-index: 2;
         }
         .kq-player-row {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             gap: 0.5rem;
-            margin-bottom: 0.35rem;
+            margin-bottom: 0.5rem;
         }
         .kq-hero-title {
-            font-size: 1.2rem;
+            font-size: 1.4rem;
             font-weight: 900;
             color: #fff;
             letter-spacing: 0.04em;
         }
-        .kq-hero-title span { color: #facc15; font-size: 0.9rem; margin-left: 0.35rem; }
+        .kq-hero-title .kq-lv {
+            color: #facc15;
+            font-size: 1rem;
+            margin-left: 0.4rem;
+            font-weight: 900;
+        }
         .kq-wave {
-            font-size: 0.72rem;
-            font-weight: 800;
-            color: #000;
-            background: #facc15;
-            border: 2px solid #fff;
-            border-radius: 3px;
-            padding: 0.15rem 0.4rem;
+            font-size: 0.82rem;
+            color: #a3a3a3;
             white-space: nowrap;
+            font-weight: 700;
         }
         .kq-stat-row {
             display: flex;
             align-items: center;
             gap: 0.55rem;
-            margin-top: 0.28rem;
+            margin-top: 0.4rem;
         }
         .kq-stat-label {
-            width: 4.4rem;
-            font-size: 0.8rem;
+            width: 5.2rem;
+            font-size: 0.88rem;
             font-weight: 800;
             color: #fff;
             flex-shrink: 0;
         }
-        .kq-stat-label.mp { color: #facc15; }
+        .kq-stat-label.mp { color: #7dd3fc; }
         .kq-bar {
             flex: 1;
             height: 0.95rem;
             border: 2px solid #fff;
             border-radius: 2px;
-            background:
-                repeating-linear-gradient(90deg, #1a1a1a 0 12.4%, #0a0a0a 12.4% 12.6%),
-                #111;
+            background: #111;
             overflow: hidden;
-            position: relative;
+            box-shadow: inset 0 0 0 1px #000;
         }
         .kq-bar > div { height: 100%; transition: width 0.2s ease; }
-        .kq-bar .hp { background: linear-gradient(180deg, #86efac, #22c55e 55%, #15803d); }
-        .kq-bar .combo { background: linear-gradient(180deg, #fde047, #eab308 55%, #a16207); }
+        .kq-bar .hp { background: linear-gradient(#86efac, #22c55e); }
+        .kq-bar .combo { background: linear-gradient(#7dd3fc, #38bdf8); }
         .kq-stage-wrap {
             position: relative;
             padding: 0;
             overflow: hidden;
         }
+        .kq-stage-wrap.kq-panel {
+            padding: 0;
+            box-shadow: none;
+        }
         .battle-stage {
             position: relative;
-            height: 13.5rem;
+            height: 14rem;
             margin: 0;
             overflow: hidden;
             border-radius: 0;
             background:
-                linear-gradient(180deg, rgba(0,0,0,0.35), transparent 28%),
-                repeating-linear-gradient(90deg, #163016 0 14px, #0f220f 14px 28px),
-                linear-gradient(#0a140a, #132013);
+                linear-gradient(180deg, rgba(0,0,0,0.15), transparent 35%),
+                repeating-linear-gradient(90deg, #1a3a1a 0 12px, #102410 12px 24px),
+                linear-gradient(#081208, #152815);
             image-rendering: pixelated;
         }
         .rpg-hills { display: none; }
         .battle-floor {
             position: absolute;
-            left: 18%;
-            right: 18%;
-            bottom: 0.85rem;
-            height: 1.1rem;
+            left: 16%;
+            right: 16%;
+            bottom: 0.7rem;
+            height: 1.15rem;
             border-radius: 50%;
-            background: radial-gradient(ellipse, rgba(255,255,255,0.12), transparent 70%);
+            background: radial-gradient(ellipse, rgba(255,255,255,0.14), transparent 72%);
         }
         .enemy-plate {
             position: absolute;
-            top: 0.45rem;
-            left: 0.45rem;
-            right: 0.45rem;
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 0.35rem 0.55rem;
+            top: 0.55rem;
+            left: 0.55rem;
+            right: 0.55rem;
+            display: flex;
             align-items: center;
-            background: rgba(0,0,0,0.72);
+            gap: 0.55rem;
+            background: rgba(0,0,0,0.55);
             border: 2px solid #fff;
-            border-radius: 4px;
-            padding: 0.35rem 0.5rem 0.4rem;
+            border-radius: 6px;
+            padding: 0.35rem 0.5rem;
             z-index: 6;
             pointer-events: none;
         }
         .enemy-plate #battle-monster-name {
             font-size: 0.95rem;
             font-weight: 900;
-            color: #facc15;
-            margin: 0;
-            grid-column: 1 / -1;
-            letter-spacing: 0.03em;
-        }
-        .enemy-plate .kq-enemy-label {
-            font-size: 0.7rem;
-            font-weight: 800;
             color: #fff;
+            min-width: 3.6rem;
+            margin: 0;
+            letter-spacing: 0.02em;
         }
         .enemy-plate .kq-enemy-bar {
-            height: 0.7rem;
+            flex: 1;
+            height: 0.75rem;
             border: 2px solid #fff;
             border-radius: 2px;
             background: #111;
@@ -721,15 +667,14 @@
         }
         .enemy-plate .kq-enemy-bar > div {
             height: 100%;
-            background: linear-gradient(180deg, #fca5a5, #ef4444 55%, #b91c1c);
+            background: linear-gradient(#fca5a5, #ef4444);
             transition: width 0.2s ease;
         }
         .enemy-plate #battle-monster-hp {
             display: none;
         }
         .kq-cmd-panel {
-            padding-top: 0.55rem;
-            padding-bottom: 0.55rem;
+            padding-top: 0.95rem;
         }
         .kq-cmd-top {
             display: flex;
@@ -739,7 +684,7 @@
             margin-bottom: 0.2rem;
         }
         .kq-cmd-prompt {
-            font-size: 0.92rem;
+            font-size: 1rem;
             color: #fff;
             margin: 0;
             font-weight: 700;
@@ -748,7 +693,7 @@
             border: 2px solid #fff;
             background: #000;
             color: #fff;
-            border-radius: 4px;
+            border-radius: 6px;
             width: 2.2rem;
             height: 2.2rem;
             font-size: 1rem;
@@ -759,25 +704,25 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.35rem;
-            padding: 0.35rem 0 0.15rem;
+            gap: 0.4rem;
+            padding: 0.65rem 0 0.4rem;
         }
         .kq-key-box {
-            width: 5.2rem;
-            height: 5.2rem;
+            width: auto;
+            height: auto;
             min-width: 5.2rem;
             min-height: 5.2rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 3px solid #fff;
-            border-radius: 6px;
-            background:
-                linear-gradient(#111, #000);
-            box-shadow: inset 0 0 0 2px #404040;
+            border: 2px solid #fff;
+            border-radius: 10px;
+            background: #0a0a0a;
+            box-shadow: inset 0 0 0 3px #000, inset 0 0 0 4px rgba(255,255,255,0.35);
+            padding: 0.35rem 0.85rem;
         }
         .kq-key-box #battle-key-char {
-            font-size: 3.6rem;
+            font-size: 4.4rem;
             font-weight: 900;
             color: #fff;
             line-height: 1;
@@ -785,40 +730,38 @@
         }
         .kq-key-meta {
             color: #a3a3a3;
-            font-size: 0.9rem;
-            font-weight: 600;
+            font-size: 0.95rem;
+            font-weight: 700;
             margin: 0;
         }
         .kq-log {
             min-height: 2.75rem;
-            font-size: 1rem;
-            font-weight: 700;
+            font-size: 1.08rem;
+            font-weight: 800;
             color: #fff;
             display: flex;
             align-items: center;
-            border-style: dashed;
-            background: #050505;
-        }
-        .kq-log::before {
-            content: '▶';
-            color: #facc15;
-            margin-right: 0.45rem;
-            flex-shrink: 0;
         }
         .kq-log p { margin: 0; }
         .kq-actions {
             display: flex;
             justify-content: space-between;
-            gap: 0.5rem;
+            gap: 0.55rem;
             width: 100%;
         }
         .kq-actions button {
             border: 2px solid #fff;
             background: #000;
             color: #fff;
-            border-radius: 4px;
+            border-radius: 6px;
             padding: 0.55rem 0.9rem;
             font-weight: 700;
+        }
+        .kq-actions .kq-act-primary {
+            background: #facc15;
+            border-color: #facc15;
+            color: #000;
+            font-weight: 900;
         }
         .damage-float {
             position: absolute;
@@ -1557,15 +1500,13 @@
                     <h2>世界地圖</h2>
                     <span id="map-overall-progress" class="kq-map-progress">0/16</span>
                 </div>
-                <div class="kq-map-legend" aria-hidden="true">
-                    <span><i class="kq-leg-dot available"></i>可挑戰</span>
-                    <span><i class="kq-leg-dot cleared"></i>已通關</span>
-                    <span><i class="kq-leg-dot boss"></i>Boss</span>
+                <div class="kq-map-camp">
+                    <div class="kq-map-camp-mark" aria-hidden="true">MAP</div>
+                    <p id="map-open-banner">全部關卡已開放 · 先打簡單 · 打通先開普通／困難</p>
                 </div>
-                <p id="map-open-banner">全部關卡已開放 · 先打簡單 · 打通先開普通／困難</p>
             </div>
             <div id="map-chapters" class="flex flex-col gap-3"></div>
-            <p class="text-sm text-gray-400 text-center mt-1">按數字鍵揀關卡。Esc 返回。</p>
+            <p class="kq-map-hint">按數字鍵揀關卡。Esc 返回。</p>
         </div>
 
         <div id="screen-battlediff" class="hidden w-full max-w-2xl bg-zinc-900 border-2 border-red-500 rounded-2xl p-6 md:p-8 shadow-2xl">
@@ -1613,29 +1554,23 @@
 
         <div id="screen-battle" class="hidden kq-battle flex flex-col items-center mx-auto">
             <div class="kq-panel">
-                <div class="kq-hud-top">
-                    <div class="kq-portrait" aria-hidden="true">勇</div>
-                    <div>
-                        <div class="kq-player-row">
-                            <div class="kq-hero-title">勇者 <span id="battle-turn-label">準備</span></div>
-                            <div id="battle-wave-title" class="kq-wave">第 1 / 6 關</div>
-                        </div>
-                        <div class="kq-stat-row">
-                            <span class="kq-stat-label">HP <span id="battle-player-hp">8/8</span></span>
-                            <div class="kq-bar" aria-hidden="true"><div id="player-hp-fill" class="hp"></div></div>
-                        </div>
-                        <div class="kq-stat-row">
-                            <span class="kq-stat-label mp">連擊 <span id="battle-combo">0</span></span>
-                            <div class="kq-bar" aria-hidden="true"><div id="battle-combo-fill" class="combo" style="width:0%"></div></div>
-                        </div>
-                    </div>
+                <div class="kq-player-row">
+                    <div class="kq-hero-title">勇者 <span class="kq-lv" id="battle-turn-label">準備</span></div>
+                    <div id="battle-wave-title" class="kq-wave">第 1 / 6 關</div>
+                </div>
+                <div class="kq-stat-row">
+                    <span class="kq-stat-label">HP <span id="battle-player-hp">8/8</span></span>
+                    <div class="kq-bar" aria-hidden="true"><div id="player-hp-fill" class="hp"></div></div>
+                </div>
+                <div class="kq-stat-row">
+                    <span class="kq-stat-label mp">連擊 <span id="battle-combo">0</span></span>
+                    <div class="kq-bar" aria-hidden="true"><div id="battle-combo-fill" class="combo" style="width:0%"></div></div>
                 </div>
             </div>
 
             <div id="battle-arena" class="kq-panel kq-stage-wrap" aria-live="polite">
                 <div class="enemy-plate">
                     <span id="battle-monster-name">鬼火</span>
-                    <span class="kq-enemy-label">HP</span>
                     <div class="kq-enemy-bar" aria-hidden="true"><div id="monster-hp-fill"></div></div>
                     <span id="battle-monster-hp" class="sr-only">3 / 3</span>
                 </div>
@@ -1649,6 +1584,7 @@
             </div>
 
             <div class="kq-panel kq-cmd-panel">
+                <span class="kq-panel-tag">指令</span>
                 <div class="kq-cmd-top">
                     <p class="kq-cmd-prompt">打呢個鍵攻擊！</p>
                     <button type="button" onclick="playTargetVoice(true)" class="kq-speak-btn" aria-label="重聽">🔊</button>
@@ -1662,12 +1598,12 @@
             </div>
 
             <div class="kq-panel kq-log">
-                <p id="battle-status">準備戰鬥</p>
+                <p id="battle-status">勇者 要怎樣做？</p>
             </div>
 
             <div class="kq-actions">
                 <button onclick="goBack()">【Esc】逃走</button>
-                <button onclick="playTargetVoice(true)">空白鍵重聽</button>
+                <button class="kq-act-primary" onclick="playTargetVoice(true)">空白鍵重聽</button>
             </div>
             <p id="battle-turn-hint" class="sr-only">你嘅回合：打啱先攻擊，打錯先捱打</p>
         </div>
@@ -2239,47 +2175,41 @@
             stageTotal += prog.total;
             const panel = document.createElement('div');
             panel.className = 'kq-panel kq-chapter';
-            let pathHtml = '';
+            const bossStage = chapter.stages.find((s) => s.boss) || chapter.stages[chapter.stages.length - 1];
+            const bossKind = (bossStage && bossStage.bossKind) || 'slime';
+            let stagesHtml = '';
             chapter.stages.forEach((stage, idx) => {
                 const cleared = isMapStageCleared(stage.id);
                 const easyDone = isEasyCleared(stage.id);
-                const classes = ['kq-stage-node'];
+                const classes = ['kq-stage-btn'];
                 if (stage.boss) classes.push('boss');
                 if (cleared) classes.push('cleared');
-                if (cleared && easyDone) classes.push('perfect');
                 mapChoiceIds.push(stage.id);
-                const no = choiceNo;
-                choiceNo += 1;
-                let badge = stage.boss ? 'BOSS' : '開放';
-                let sub = stage.boss ? '首領戰' : '關卡';
-                if (easyDone) {
-                    badge = '更高難度';
-                    sub = '簡單已通 · 可挑戰普通／困難';
-                } else if (cleared) {
-                    badge = '已通關';
-                }
-                if (idx > 0) {
-                    const prev = chapter.stages[idx - 1];
-                    const prevOpen = isMapStageCleared(prev.id) || isEasyCleared(prev.id);
-                    pathHtml += `<div class="kq-path-seg${prevOpen || cleared || easyDone ? ' open' : ''}" aria-hidden="true"></div>`;
-                }
-                pathHtml += `<button type="button" class="${classes.join(' ')}" onclick="selectMapStage('${stage.id}')" aria-label="【${no}】${stage.code} ${stage.label}，${badge}">
-                    <span class="kq-node-mark" aria-hidden="true"></span>
-                    <span class="kq-node-info">
-                        <span class="label"><span class="sid">【${no}】</span>${stage.code} ${stage.label}</span>
-                        <span class="sub">${sub}</span>
+                let status = stage.boss ? 'BOSS' : '開放';
+                if (easyDone) status = '✔ 通關';
+                else if (cleared) status = '✔';
+                if (idx > 0) stagesHtml += '<div class="kq-stage-path" aria-hidden="true"></div>';
+                stagesHtml += `<button type="button" class="${classes.join(' ')}" onclick="selectMapStage('${stage.id}')">
+                    <span class="kq-stage-main">
+                        <span class="kq-stage-num">【${choiceNo}】</span>
+                        <span class="sid">${stage.code}</span>
+                        <span class="kq-stage-label">${stage.label}</span>
                     </span>
-                    <span class="kq-node-badge">${badge}</span>
+                    <span class="kq-stage-status">${status}</span>
                 </button>`;
+                choiceNo += 1;
             });
 
             panel.innerHTML = `
-                <div class="kq-region-plate">
-                    <h3>${chapter.title}</h3>
-                    <span class="meta">${prog.cleared}/${prog.total}</span>
+                <div class="kq-chapter-head">
+                    <div class="kq-chapter-sprite">${renderYokaiSprite(bossKind, 56)}</div>
+                    <div class="kq-chapter-copy">
+                        <h3 class="kq-chapter-title">${chapter.title}</h3>
+                        <p class="kq-chapter-desc">${chapter.desc}</p>
+                        <div class="kq-chapter-meta">進度 ${prog.cleared} / ${prog.total}</div>
+                    </div>
                 </div>
-                <p class="kq-chapter-desc">${chapter.desc}</p>
-                <div class="kq-stage-path">${pathHtml}</div>
+                <div class="kq-stage-list">${stagesHtml}</div>
             `;
             host.appendChild(panel);
         });
