@@ -199,6 +199,166 @@
             text-align: left;
             line-height: 1.45;
         }
+        .kq-world-board {
+            position: relative;
+            width: 100%;
+            height: clamp(14rem, 42vw, 18rem);
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #fff;
+            background:
+                radial-gradient(ellipse at 20% 70%, #1a3d1a 0%, transparent 45%),
+                radial-gradient(ellipse at 55% 20%, #14301f 0%, transparent 40%),
+                radial-gradient(ellipse at 80% 55%, #1a1520 0%, transparent 40%),
+                linear-gradient(160deg, #0c1a10 0%, #0a1218 55%, #12101a 100%);
+            image-rendering: pixelated;
+        }
+        .kq-world-paths {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        .kq-world-paths path {
+            fill: none;
+            stroke: rgba(250, 204, 21, 0.55);
+            stroke-width: 3;
+            stroke-dasharray: 6 5;
+            stroke-linecap: round;
+        }
+        .kq-world-place {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            width: 4.6rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.2rem;
+            background: transparent;
+            border: 0;
+            padding: 0;
+            cursor: pointer;
+            color: #fff;
+            z-index: 2;
+        }
+        .kq-world-place:focus-visible {
+            outline: 2px solid #facc15;
+            outline-offset: 3px;
+        }
+        .kq-world-place.is-here .kq-world-pin {
+            border-color: #facc15;
+            box-shadow: 0 0 0 2px #facc15;
+        }
+        .kq-world-place.is-cleared .kq-world-pin {
+            border-color: #4ade80;
+        }
+        .kq-world-pin {
+            width: 3.2rem;
+            height: 3.2rem;
+            border: 2px solid #fff;
+            border-radius: 8px;
+            display: grid;
+            place-items: center;
+            background: #000;
+            overflow: hidden;
+            image-rendering: pixelated;
+        }
+        .kq-world-pin.terrain-camp { background: linear-gradient(#3f2a14, #1a1208); }
+        .kq-world-pin.terrain-grass { background: linear-gradient(#1d4d1d, #0c220c); }
+        .kq-world-pin.terrain-forest { background: linear-gradient(#14532d, #052e16); }
+        .kq-world-pin.terrain-cave { background: linear-gradient(#3f3f46, #18181b); }
+        .kq-world-pin.terrain-maze { background: linear-gradient(#4c1d95, #1e1033); }
+        .kq-world-pin svg { width: 2.4rem; height: auto; image-rendering: pixelated; }
+        .kq-world-pin .camp-glyph {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: #fb923c;
+            line-height: 1;
+        }
+        .kq-world-label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.2;
+            text-shadow: 0 1px 0 #000, 1px 1px 0 #000;
+            max-width: 5.5rem;
+        }
+        .kq-world-num {
+            position: absolute;
+            top: -0.35rem;
+            left: -0.15rem;
+            background: #000;
+            border: 1px solid #facc15;
+            color: #facc15;
+            font-size: 0.65rem;
+            font-weight: 900;
+            border-radius: 4px;
+            padding: 0 0.25rem;
+            z-index: 3;
+        }
+        .kq-world-hero {
+            position: absolute;
+            z-index: 5;
+            width: 1.55rem;
+            height: 1.55rem;
+            margin-left: -0.75rem;
+            margin-top: -2.55rem;
+            border: 2px solid #fff;
+            border-radius: 4px;
+            background: #facc15;
+            color: #000;
+            font-size: 0.7rem;
+            font-weight: 900;
+            display: grid;
+            place-items: center;
+            transition: left 0.45s ease, top 0.45s ease;
+            box-shadow: 0 2px 0 #000;
+            pointer-events: none;
+        }
+        .kq-world-hero.walking {
+            animation: kq-hero-bob 0.35s ease infinite;
+        }
+        @keyframes kq-hero-bob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+        .kq-inv-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            align-items: center;
+        }
+        .kq-inv-chip {
+            border: 2px solid #fff;
+            border-radius: 999px;
+            padding: 0.28rem 0.7rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: #fff;
+            background: #000;
+        }
+        .kq-inv-chip strong { color: #facc15; }
+        .kq-item-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            width: 100%;
+            margin-top: 0.15rem;
+        }
+        .kq-item-actions button {
+            border: 2px solid #fff;
+            background: #000;
+            color: #fff;
+            border-radius: 6px;
+            padding: 0.4rem 0.65rem;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+        .kq-item-actions button:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
         .kq-chapter {
             width: 100%;
             position: relative;
@@ -1502,11 +1662,24 @@
                 </div>
                 <div class="kq-map-camp">
                     <div class="kq-map-camp-mark" aria-hidden="true">MAP</div>
-                    <p id="map-open-banner">全部關卡已開放 · 先打簡單 · 打通先開普通／困難</p>
+                    <p id="map-open-banner">←→ 行地圖 · 到咗會讀地名 · 數字鍵揀關卡</p>
                 </div>
             </div>
-            <div id="map-chapters" class="flex flex-col gap-3"></div>
-            <p class="kq-map-hint">按數字鍵揀關卡。Esc 返回。</p>
+            <div class="kq-panel" style="padding:0.55rem;">
+                <div id="world-map-board" class="kq-world-board" role="img" aria-label="冒險世界地圖">
+                    <svg class="kq-world-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <path d="M14 58 C22 40, 28 32, 36 28 C46 22, 52 20, 58 18 C66 28, 70 40, 74 48 C80 58, 84 68, 88 72"></path>
+                    </svg>
+                    <div id="world-places"></div>
+                    <div id="world-hero" class="kq-world-hero" aria-hidden="true">勇</div>
+                </div>
+                <p id="map-place-live" class="sr-only" aria-live="polite"></p>
+            </div>
+            <div class="kq-panel">
+                <div class="kq-inv-row" id="map-inventory" aria-label="道具袋"></div>
+            </div>
+            <div id="map-place-detail" class="kq-panel kq-chapter"></div>
+            <p class="kq-map-hint">←→ 或 1–5 去地方。數字鍵揀關卡。Esc 返回。</p>
         </div>
 
         <div id="screen-battlediff" class="hidden w-full max-w-2xl bg-zinc-900 border-2 border-red-500 rounded-2xl p-6 md:p-8 shadow-2xl">
@@ -1601,11 +1774,15 @@
                 <p id="battle-status">勇者 要怎樣做？</p>
             </div>
 
+            <div class="kq-item-actions" id="battle-item-bar" aria-label="戰鬥道具">
+                <button type="button" id="battle-item-herb" onclick="useBattleItem('herb')">【7】藥草</button>
+                <button type="button" id="battle-item-shield" onclick="useBattleItem('shield')">【8】木盾</button>
+            </div>
             <div class="kq-actions">
                 <button onclick="goBack()">【Esc】逃走</button>
                 <button class="kq-act-primary" onclick="playTargetVoice(true)">空白鍵重聽</button>
             </div>
-            <p id="battle-turn-hint" class="sr-only">你嘅回合：打啱先攻擊，打錯先捱打</p>
+            <p id="battle-turn-hint" class="sr-only">你嘅回合：打啱先攻擊，打錯先捱打。可按 7 用藥草，按 8 用木盾。</p>
         </div>
 
         <!-- SCREEN: Custom Time Limit Setting -->
@@ -1997,7 +2174,24 @@
     let usedMonsterKinds = [];
     let selectedMapStage = null;
     let mapChoiceIds = [];
+    let heroPlaceId = 'camp';
+    let mapFocusPlaceId = 'camp';
+    let mapHeroMoveTimer = null;
+    let battleShieldReady = false;
     const MAP_STORAGE_KEY = 'a11y-typing-map-v1';
+
+    const ITEM_DEFS = {
+        herb: { id: 'herb', name: '藥草', speak: '藥草', heal: 3 },
+        shield: { id: 'shield', name: '木盾', speak: '木盾' }
+    };
+
+    const WORLD_PLACES = [
+        { id: 'camp', name: '營地', speak: '營地', x: 14, y: 58, terrain: 'camp', iconKind: null, chapterId: null },
+        { id: 'c1', name: '基準鍵草原', speak: '基準鍵草原', x: 36, y: 28, terrain: 'grass', iconKind: 'slime', chapterId: 'c1' },
+        { id: 'c2', name: '上排山林', speak: '上排山林', x: 58, y: 18, terrain: 'forest', iconKind: 'spider', chapterId: 'c2' },
+        { id: 'c3', name: '下排洞窟', speak: '下排洞窟', x: 74, y: 48, terrain: 'cave', iconKind: 'creeper', chapterId: 'c3' },
+        { id: 'c4', name: '全鍵迷宮', speak: '全鍵迷宮', x: 88, y: 72, terrain: 'maze', iconKind: 'dragon', chapterId: 'c4' }
+    ];
 
     const ADVENTURE_CHAPTERS = [
         {
@@ -2046,6 +2240,10 @@
         }
     ];
 
+    function defaultItems() {
+        return { herb: 2, shield: 1 };
+    }
+
     function loadMapProgress() {
         try {
             const raw = localStorage.getItem(MAP_STORAGE_KEY);
@@ -2056,16 +2254,52 @@
                     : (Array.isArray(data.cleared) ? data.cleared.slice() : []);
                 const normal = Array.isArray(data.normal) ? data.normal.slice() : [];
                 const hard = Array.isArray(data.hard) ? data.hard.slice() : [];
-                return { easy, normal, hard };
+                const heroAt = WORLD_PLACES.some((p) => p.id === data.heroAt) ? data.heroAt : 'camp';
+                const items = data.items && typeof data.items === 'object'
+                    ? {
+                        herb: Math.max(0, Number(data.items.herb) || 0),
+                        shield: Math.max(0, Number(data.items.shield) || 0)
+                    }
+                    : defaultItems();
+                return { easy, normal, hard, heroAt, items };
             }
         } catch (e) {}
-        return { easy: [], normal: [], hard: [] };
+        return { easy: [], normal: [], hard: [], heroAt: 'camp', items: defaultItems() };
     }
 
     function saveMapProgress(progress) {
         try {
             localStorage.setItem(MAP_STORAGE_KEY, JSON.stringify(progress));
         } catch (e) {}
+    }
+
+    function getItems() {
+        return loadMapProgress().items || defaultItems();
+    }
+
+    function setItems(items) {
+        const progress = loadMapProgress();
+        progress.items = {
+            herb: Math.max(0, Number(items.herb) || 0),
+            shield: Math.max(0, Number(items.shield) || 0)
+        };
+        saveMapProgress(progress);
+    }
+
+    function addItems(delta) {
+        const items = getItems();
+        if (delta.herb) items.herb += delta.herb;
+        if (delta.shield) items.shield += delta.shield;
+        setItems(items);
+        return items;
+    }
+
+    function findWorldPlace(placeId) {
+        return WORLD_PLACES.find((p) => p.id === placeId) || WORLD_PLACES[0];
+    }
+
+    function findChapter(chapterId) {
+        return ADVENTURE_CHAPTERS.find((c) => c.id === chapterId) || null;
     }
 
     function allMapStages() {
@@ -2156,71 +2390,196 @@
 
     function openAdventureMap() {
         selectedMapStage = null;
-        renderAdventureMap();
-        showScreen('map');
+        const progress = loadMapProgress();
+        heroPlaceId = progress.heroAt || 'camp';
+        mapFocusPlaceId = heroPlaceId;
+        renderAdventureMap({ announcePlace: true });
+        showScreen('map', { announce: false });
     }
 
-    function renderAdventureMap() {
-        const host = document.getElementById('map-chapters');
+    function setHeroOnBoard(placeId, animate) {
+        const place = findWorldPlace(placeId);
+        const hero = document.getElementById('world-hero');
+        if (!hero) return;
+        if (!animate) hero.style.transition = 'none';
+        hero.style.left = `${place.x}%`;
+        hero.style.top = `${place.y}%`;
+        if (!animate) {
+            void hero.offsetWidth;
+            hero.style.transition = '';
+        }
+        document.querySelectorAll('.kq-world-place').forEach((el) => {
+            el.classList.toggle('is-here', el.dataset.placeId === placeId);
+        });
+    }
+
+    function renderInventoryBar() {
+        const host = document.getElementById('map-inventory');
+        if (!host) return;
+        const items = getItems();
+        host.innerHTML = `
+            <span class="kq-inv-chip">道具袋</span>
+            <span class="kq-inv-chip">${ITEM_DEFS.herb.name} <strong>×${items.herb}</strong></span>
+            <span class="kq-inv-chip">${ITEM_DEFS.shield.name} <strong>×${items.shield}</strong></span>
+        `;
+    }
+
+    function renderPlaceDetail(placeId) {
+        const detail = document.getElementById('map-place-detail');
+        if (!detail) return;
+        mapChoiceIds = [];
+        const place = findWorldPlace(placeId);
+        if (!place.chapterId) {
+            const items = getItems();
+            detail.innerHTML = `
+                <h3 class="kq-chapter-title">${place.name}</h3>
+                <p class="kq-chapter-desc">休息同整理道具嘅地方。打贏關卡會拎到藥草；打贏 BOSS 再多拎木盾。</p>
+                <div class="kq-chapter-meta">而家有：藥草 ${items.herb} · 木盾 ${items.shield}</div>
+                <p class="kq-chapter-desc" style="margin-top:0.55rem;margin-bottom:0;">←→ 行去其他地方。戰鬥入面按 7 用藥草、按 8 用木盾。</p>
+            `;
+            return;
+        }
+        const chapter = findChapter(place.chapterId);
+        if (!chapter) return;
+        const prog = chapterProgress(chapter);
+        let stagesHtml = '';
+        let choiceNo = 1;
+        chapter.stages.forEach((stage, idx) => {
+            const cleared = isMapStageCleared(stage.id);
+            const easyDone = isEasyCleared(stage.id);
+            const classes = ['kq-stage-btn'];
+            if (stage.boss) classes.push('boss');
+            if (cleared) classes.push('cleared');
+            mapChoiceIds.push(stage.id);
+            let status = stage.boss ? 'BOSS' : '開放';
+            if (easyDone) status = '✔ 通關';
+            else if (cleared) status = '✔';
+            if (idx > 0) stagesHtml += '<div class="kq-stage-path" aria-hidden="true"></div>';
+            stagesHtml += `<button type="button" class="${classes.join(' ')}" onclick="selectMapStage('${stage.id}')">
+                <span class="kq-stage-main">
+                    <span class="kq-stage-num">【${choiceNo}】</span>
+                    <span class="sid">${stage.code}</span>
+                    <span class="kq-stage-label">${stage.label}</span>
+                </span>
+                <span class="kq-stage-status">${status}</span>
+            </button>`;
+            choiceNo += 1;
+        });
+        detail.innerHTML = `
+            <h3 class="kq-chapter-title">${chapter.title}</h3>
+            <p class="kq-chapter-desc">${chapter.desc}</p>
+            <div class="kq-chapter-meta">進度 ${prog.cleared} / ${prog.total} · 勇者而家喺呢度</div>
+            <div class="kq-stage-list" style="margin-top:0.55rem">${stagesHtml}</div>
+        `;
+    }
+
+    function announceWorldPlace(place, withStages) {
+        const live = document.getElementById('map-place-live');
+        if (live) live.textContent = place.name;
+        let msg = `抵達${place.speak}。`;
+        if (place.chapterId && withStages) {
+            const chapter = findChapter(place.chapterId);
+            if (chapter) {
+                const names = chapter.stages.map((s, i) => `按 ${i + 1} 選擇 ${s.code} ${s.label}`).join('。');
+                msg += `${chapter.desc} ${names}。`;
+            }
+        } else if (!place.chapterId) {
+            const items = getItems();
+            msg += `呢度係營地。道具袋有藥草 ${items.herb} 個，木盾 ${items.shield} 面。用左右方向鍵行去其他地方。`;
+        }
+        speakText(msg, 'zh-HK', true);
+    }
+
+    function travelToPlace(placeId, options = {}) {
+        const place = findWorldPlace(placeId);
+        const announce = options.announce !== false;
+        const animate = options.animate !== false && place.id !== heroPlaceId;
+        mapFocusPlaceId = place.id;
+        const progress = loadMapProgress();
+        progress.heroAt = place.id;
+        saveMapProgress(progress);
+        heroPlaceId = place.id;
+
+        const hero = document.getElementById('world-hero');
+        if (hero && animate) hero.classList.add('walking');
+        setHeroOnBoard(place.id, animate);
+        renderPlaceDetail(place.id);
+        renderInventoryBar();
+
+        if (mapHeroMoveTimer) clearTimeout(mapHeroMoveTimer);
+        mapHeroMoveTimer = setTimeout(() => {
+            if (hero) hero.classList.remove('walking');
+            if (announce) announceWorldPlace(place, true);
+        }, animate ? 480 : 0);
+    }
+
+    function shiftWorldPlace(delta) {
+        const idx = WORLD_PLACES.findIndex((p) => p.id === mapFocusPlaceId);
+        const next = WORLD_PLACES[(Math.max(0, idx) + delta + WORLD_PLACES.length) % WORLD_PLACES.length];
+        travelToPlace(next.id);
+    }
+
+    function renderAdventureMap(options = {}) {
+        const host = document.getElementById('world-places');
         if (!host) return;
         host.innerHTML = '';
-        mapChoiceIds = [];
-        let choiceNo = 1;
         let clearedTotal = 0;
         let stageTotal = 0;
-
         ADVENTURE_CHAPTERS.forEach((chapter) => {
             const prog = chapterProgress(chapter);
             clearedTotal += prog.cleared;
             stageTotal += prog.total;
-            const panel = document.createElement('div');
-            panel.className = 'kq-panel kq-chapter';
-            const bossStage = chapter.stages.find((s) => s.boss) || chapter.stages[chapter.stages.length - 1];
-            const bossKind = (bossStage && bossStage.bossKind) || 'slime';
-            let stagesHtml = '';
-            chapter.stages.forEach((stage, idx) => {
-                const cleared = isMapStageCleared(stage.id);
-                const easyDone = isEasyCleared(stage.id);
-                const classes = ['kq-stage-btn'];
-                if (stage.boss) classes.push('boss');
-                if (cleared) classes.push('cleared');
-                mapChoiceIds.push(stage.id);
-                let status = stage.boss ? 'BOSS' : '開放';
-                if (easyDone) status = '✔ 通關';
-                else if (cleared) status = '✔';
-                if (idx > 0) stagesHtml += '<div class="kq-stage-path" aria-hidden="true"></div>';
-                stagesHtml += `<button type="button" class="${classes.join(' ')}" onclick="selectMapStage('${stage.id}')">
-                    <span class="kq-stage-main">
-                        <span class="kq-stage-num">【${choiceNo}】</span>
-                        <span class="sid">${stage.code}</span>
-                        <span class="kq-stage-label">${stage.label}</span>
-                    </span>
-                    <span class="kq-stage-status">${status}</span>
-                </button>`;
-                choiceNo += 1;
-            });
-
-            panel.innerHTML = `
-                <div class="kq-chapter-head">
-                    <div class="kq-chapter-sprite">${renderYokaiSprite(bossKind, 56)}</div>
-                    <div class="kq-chapter-copy">
-                        <h3 class="kq-chapter-title">${chapter.title}</h3>
-                        <p class="kq-chapter-desc">${chapter.desc}</p>
-                        <div class="kq-chapter-meta">進度 ${prog.cleared} / ${prog.total}</div>
-                    </div>
-                </div>
-                <div class="kq-stage-list">${stagesHtml}</div>
-            `;
-            host.appendChild(panel);
         });
+
+        WORLD_PLACES.forEach((place, index) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'kq-world-place';
+            btn.dataset.placeId = place.id;
+            btn.style.left = `${place.x}%`;
+            btn.style.top = `${place.y}%`;
+            btn.setAttribute('aria-label', `${index + 1} ${place.name}`);
+            if (place.chapterId) {
+                const chapter = findChapter(place.chapterId);
+                if (chapter && chapterProgress(chapter).cleared === chapter.stages.length) {
+                    btn.classList.add('is-cleared');
+                }
+            }
+            const pinInner = place.iconKind
+                ? renderYokaiSprite(place.iconKind, 40)
+                : '<span class="camp-glyph">營</span>';
+            btn.innerHTML = `
+                <span class="kq-world-num">${index + 1}</span>
+                <span class="kq-world-pin terrain-${place.terrain}">${pinInner}</span>
+                <span class="kq-world-label">${place.name}</span>
+            `;
+            btn.addEventListener('click', () => travelToPlace(place.id));
+            host.appendChild(btn);
+        });
+
+        setHeroOnBoard(heroPlaceId, false);
+        renderPlaceDetail(mapFocusPlaceId || heroPlaceId);
+        renderInventoryBar();
 
         const overall = document.getElementById('map-overall-progress');
         if (overall) overall.textContent = `${clearedTotal}/${stageTotal}`;
+        if (options.announcePlace) {
+            announceWorldPlace(findWorldPlace(mapFocusPlaceId || heroPlaceId), true);
+        }
     }
 
     function selectMapStage(stageId) {
         const stage = findMapStage(stageId);
         if (!stage) return;
+        // Move hero onto the chapter that owns this stage before battle
+        const chapter = ADVENTURE_CHAPTERS.find((ch) => ch.stages.some((s) => s.id === stageId));
+        if (chapter) {
+            const progress = loadMapProgress();
+            progress.heroAt = chapter.id;
+            saveMapProgress(progress);
+            heroPlaceId = chapter.id;
+            mapFocusPlaceId = chapter.id;
+        }
         selectedMapStage = stage;
         battleKeyPool = stage.keys.slice();
         battleCategoryLabel = `${stage.code} ${stage.label}`;
@@ -2567,6 +2926,7 @@
         battleActive = true;
         battleWon = false;
         battleSelectingKeys = false;
+        battleShieldReady = false;
         lastGameMode = 'battle';
         playerMaxHp = setup.playerHp;
         playerHp = setup.playerHp;
@@ -2587,6 +2947,7 @@
         startTimeStamp = Date.now();
         spawnMonster(true);
         showScreen('battle', { announce: false });
+        refreshBattleItemBar();
         startTimer();
     }
 
@@ -2697,11 +3058,12 @@
             turn.style.color = '';
         }
         const hint = document.getElementById('battle-turn-hint');
-        if (hint) hint.textContent = '你嘅回合：打啱先攻擊，打錯先捱打';
+        if (hint) hint.textContent = '你嘅回合：打啱先攻擊，打錯先捱打。可按 7 用藥草，按 8 用木盾。';
         const status = document.getElementById('battle-status');
         if (status && (!status.textContent || status.textContent === '準備戰鬥' || status.textContent.includes('打倒'))) {
             status.textContent = '勇者要怎樣做？';
         }
+        refreshBattleItemBar();
     }
 
     function updateBattleUI() {
@@ -2724,6 +3086,7 @@
         const nameObj = pronunciationMap[currentBattleKey] || { text: currentBattleKey, zh: currentBattleKey };
         document.getElementById('battle-key-char').textContent = currentBattleKey.toUpperCase();
         document.getElementById('battle-key-pronunciation').textContent = nameObj.text;
+        refreshBattleItemBar();
     }
 
     function flashBattle(kind, dmgText) {
@@ -2737,9 +3100,83 @@
         }
     }
 
+    function refreshBattleItemBar() {
+        const items = getItems();
+        const herbBtn = document.getElementById('battle-item-herb');
+        const shieldBtn = document.getElementById('battle-item-shield');
+        if (herbBtn) {
+            herbBtn.textContent = `【7】藥草×${items.herb}`;
+            herbBtn.disabled = !battleAcceptInput || items.herb <= 0 || playerHp >= playerMaxHp;
+        }
+        if (shieldBtn) {
+            shieldBtn.textContent = battleShieldReady
+                ? `【8】木盾（已裝備）`
+                : `【8】木盾×${items.shield}`;
+            shieldBtn.disabled = !battleAcceptInput || (items.shield <= 0 && !battleShieldReady);
+        }
+    }
+
+    function useBattleItem(itemId) {
+        if (currentScreen !== 'battle' || !battleActive || !battleAcceptInput) return;
+        const items = getItems();
+        if (itemId === 'herb') {
+            if (items.herb <= 0) {
+                speakText('冇藥草。', 'zh-HK', true);
+                return;
+            }
+            if (playerHp >= playerMaxHp) {
+                speakText('生命已滿。', 'zh-HK', true);
+                return;
+            }
+            items.herb -= 1;
+            setItems(items);
+            const heal = ITEM_DEFS.herb.heal;
+            playerHp = Math.min(playerMaxHp, playerHp + heal);
+            document.getElementById('battle-status').textContent = `用咗藥草，回復 ${heal} 命！`;
+            speakText(`用藥草，回復 ${heal} 命。`, 'zh-HK', true);
+            updateBattleUI();
+            refreshBattleItemBar();
+            return;
+        }
+        if (itemId === 'shield') {
+            if (battleShieldReady) {
+                speakText('木盾已經裝備緊。', 'zh-HK', true);
+                return;
+            }
+            if (items.shield <= 0) {
+                speakText('冇木盾。', 'zh-HK', true);
+                return;
+            }
+            items.shield -= 1;
+            setItems(items);
+            battleShieldReady = true;
+            document.getElementById('battle-status').textContent = '裝備咗木盾，下次受傷會擋一次！';
+            speakText('裝備木盾，下次受傷會擋一次。', 'zh-HK', true);
+            refreshBattleItemBar();
+            return;
+        }
+    }
+
     function takeBattleDamage(reason) {
         errorCount += 1;
         combo = 0;
+        if (battleShieldReady) {
+            battleShieldReady = false;
+            playErrorSound();
+            flashBattle('hurt', '擋');
+            document.getElementById('battle-status').textContent = `木盾擋低咗！${reason}`;
+            const turn = document.getElementById('battle-turn-label');
+            if (turn) {
+                turn.textContent = '敵人回合';
+                turn.style.color = '#fca5a5';
+            }
+            updateBattleUI();
+            refreshBattleItemBar();
+            pickBattleKey();
+            updateBattleUI();
+            announceBattlePrompt(false);
+            return;
+        }
         playerHp -= 1;
         playErrorSound();
         flashBattle('hurt', '-1');
@@ -2750,6 +3187,7 @@
             turn.style.color = '#fca5a5';
         }
         updateBattleUI();
+        refreshBattleItemBar();
         if (playerHp <= 0) {
             endBattle(false, '你被打倒咗');
             return;
@@ -2760,6 +3198,14 @@
     }
 
     function handleBattleInput(inputKey) {
+        if (inputKey === '7') {
+            useBattleItem('herb');
+            return;
+        }
+        if (inputKey === '8') {
+            useBattleItem('shield');
+            return;
+        }
         const target = currentBattleKey.toLowerCase();
         const userInput = inputKey.toLowerCase();
         if (userInput === target) {
@@ -2819,19 +3265,27 @@
             clearInterval(timerInterval);
             timerInterval = null;
         }
+        let lootTalk = '';
         if (won) {
             playVictorySound();
             if (selectedMapStage) clearMapStage(selectedMapStage.id, battleDifficulty);
+            const loot = { herb: 1 };
+            if (selectedMapStage && selectedMapStage.boss) loot.shield = 1;
+            const bag = addItems(loot);
+            lootTalk = selectedMapStage && selectedMapStage.boss
+                ? `拎到藥草，而家有 ${bag.herb} 個；拎到木盾，而家有 ${bag.shield} 面。`
+                : `拎到藥草，而家有 ${bag.herb} 個。`;
         } else {
             playErrorSound();
         }
+        battleShieldReady = false;
         showScreen('summary', { announce: false });
         const title = document.getElementById('summary-title');
         title.textContent = won ? '🎉 你打敗晒所有怪物！' : '💀 戰鬥結束';
         title.classList.toggle('text-green-400', won);
         title.classList.toggle('text-red-400', !won);
         const stageTxt = selectedMapStage ? `${selectedMapStage.code} ${selectedMapStage.label}` : battleCategoryLabel;
-        document.getElementById('summary-category-txt').textContent = `冒險模式（${BATTLE_DIFFICULTY[battleDifficulty].label}）· ${stageTxt}：打倒 ${monstersDefeated} / ${battleWaveTotal()} 隻`;
+        document.getElementById('summary-category-txt').textContent = `冒險模式（${BATTLE_DIFFICULTY[battleDifficulty].label}）· ${stageTxt}：打倒 ${monstersDefeated} / ${battleWaveTotal()} 隻${lootTalk ? ' · ' + lootTalk : ''}`;
         document.getElementById('summary-correct').textContent = correctCount;
         document.getElementById('summary-errors').textContent = errorCount;
         document.getElementById('summary-accuracy').textContent = `${calculateAccuracy()}%`;
@@ -2839,7 +3293,7 @@
         document.getElementById('summary-speed').textContent = `最大連擊 ${maxCombo} · ${cpm} 字/分鐘 · ${Math.round(elapsedSeconds)} 秒`;
         const result = reason || (won ? '勝利' : '失敗');
         const backHint = selectedMapStage ? '按 Esc 返回地圖' : '按 Esc 返回選單';
-        speakText(`${result}。打倒 ${monstersDefeated} 隻怪物，最大連擊 ${maxCombo}，正確 ${correctCount}，失誤 ${errorCount}。按 1 再打，${backHint}。`, 'zh-HK', true);
+        speakText(`${result}。打倒 ${monstersDefeated} 隻怪物，最大連擊 ${maxCombo}，正確 ${correctCount}，失誤 ${errorCount}。${lootTalk}按 1 再打，${backHint}。`, 'zh-HK', true);
     }
 
     function speakInstruction(cancelPrevious = true) {
@@ -2852,11 +3306,13 @@
         if (currentScreen === 'welcome') {
             speakText(`歡迎使用無障礙打字訓練。${limitText} ${countText} 按英文字母 T 鍵自訂限時，按 C 鍵自訂字數。請在鍵盤按數字鍵：一，冒險地圖。二，選擇左手。三，選擇右手。四，選擇雙手。`, 'zh-HK', cancelPrevious);
         } else if (currentScreen === 'map') {
-            const unlocked = mapChoiceIds.map((id, i) => {
+            const place = findWorldPlace(mapFocusPlaceId || heroPlaceId);
+            const items = getItems();
+            const stageLine = mapChoiceIds.map((id, i) => {
                 const s = findMapStage(id);
                 return s ? `按 ${i + 1} 選擇 ${s.code} ${s.label}` : '';
             }).filter(Boolean).join('。');
-            speakText(`世界地圖。${unlocked || '而家未有可選關卡'}。按 Esc 返回。`, 'zh-HK', cancelPrevious);
+            speakText(`世界地圖。勇者而家喺${place.speak}。道具袋有藥草 ${items.herb} 個，木盾 ${items.shield} 面。用左右方向鍵行去其他地方，到咗會讀出地名。${stageLine || '喺營地可按 1 至 5 行去各地。'} 按 Esc 返回。`, 'zh-HK', cancelPrevious);
         } else if (currentScreen === 'timeset') {
             const timeDesc = tempTimeLimit === 0 ? "不限時" : formatChineseTime(tempTimeLimit);
             speakText(`自訂限時設定頁面。目前設定為 ${timeDesc}。按 1 增加一分鐘，按 2 減少一分鐘，按 3 增加十秒，按 4 減少十秒，按 5 設定不限時。設定後按 Enter 鍵確認，或按 Esc 鍵取消。`, 'zh-HK', cancelPrevious);
@@ -3498,10 +3954,23 @@
             }
         }
         else if (currentScreen === 'map') {
-            const numVal = parseInt(key, 10);
-            if (!isNaN(numVal) && numVal >= 1 && numVal <= mapChoiceIds.length) {
+            if (key === 'ArrowLeft' || key === 'Left') {
                 event.preventDefault();
-                selectMapStage(mapChoiceIds[numVal - 1]);
+                shiftWorldPlace(-1);
+            } else if (key === 'ArrowRight' || key === 'Right') {
+                event.preventDefault();
+                shiftWorldPlace(1);
+            } else {
+                const numVal = parseInt(key, 10);
+                if (mapChoiceIds.length === 0) {
+                    if (!isNaN(numVal) && numVal >= 1 && numVal <= WORLD_PLACES.length) {
+                        event.preventDefault();
+                        travelToPlace(WORLD_PLACES[numVal - 1].id);
+                    }
+                } else if (!isNaN(numVal) && numVal >= 1 && numVal <= mapChoiceIds.length) {
+                    event.preventDefault();
+                    selectMapStage(mapChoiceIds[numVal - 1]);
+                }
             }
         }
         else if (currentScreen === 'battlediff') {
