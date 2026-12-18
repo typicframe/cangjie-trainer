@@ -202,19 +202,35 @@
         .kq-world-board {
             position: relative;
             width: 100%;
-            height: clamp(18rem, 58vw, 24rem);
-            border-radius: 8px;
+            height: clamp(20rem, 62vw, 26rem);
+            border-radius: 6px;
             overflow: hidden;
-            border: 2px solid #fff;
-            background-color: #2f6b2f;
+            border: 3px solid #5c3a1e;
+            background-color: #2d6a2d;
             background-image:
-                linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px),
-                linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
-                repeating-linear-gradient(0deg, #357a35 0 8px, #2f6b2f 8px 16px),
-                repeating-linear-gradient(90deg, #3a823a 0 8px, #2f6b2f 8px 16px);
-            background-size: 12px 12px, 12px 12px, auto, auto;
+                radial-gradient(ellipse at 20% 30%, rgba(74, 140, 60, 0.55) 0 18%, transparent 42%),
+                radial-gradient(ellipse at 75% 55%, rgba(45, 90, 40, 0.7) 0 20%, transparent 48%),
+                radial-gradient(ellipse at 40% 80%, rgba(90, 150, 55, 0.4) 0 16%, transparent 40%),
+                linear-gradient(90deg, rgba(0,0,0,0.07) 1px, transparent 1px),
+                linear-gradient(rgba(0,0,0,0.07) 1px, transparent 1px),
+                repeating-linear-gradient(0deg, #348034 0 10px, #2d6a2d 10px 20px);
+            background-size: auto, auto, auto, 14px 14px, 14px 14px, auto;
             image-rendering: pixelated;
-            box-shadow: inset 0 0 0 3px #1a3d1a;
+            box-shadow:
+                inset 0 0 0 2px #c4a574,
+                inset 0 0 0 5px #3f2a14,
+                inset 0 0 40px rgba(0,0,0,0.28);
+        }
+        .kq-world-board::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 7;
+            box-shadow: inset 0 0 48px 10px rgba(10, 30, 10, 0.45);
+            background:
+                linear-gradient(90deg, rgba(20,50,18,0.55), transparent 10%, transparent 90%, rgba(20,50,18,0.55)),
+                linear-gradient(180deg, rgba(20,50,18,0.4), transparent 12%, transparent 88%, rgba(20,50,18,0.5));
         }
         .kq-world-scenery {
             position: absolute;
@@ -226,63 +242,112 @@
             position: absolute;
             border-radius: 50%;
             background:
-                radial-gradient(circle at 35% 35%, #7ec8ff 0%, #3b82c4 45%, #1e4d7a 100%);
-            border: 2px solid #245a8a;
-            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.18);
+                radial-gradient(circle at 32% 30%, rgba(255,255,255,0.45) 0 8%, transparent 18%),
+                radial-gradient(circle at 35% 35%, #9ad4ff 0%, #3b82c4 42%, #1a4a78 100%);
+            border: 2px solid #1e4d7a;
+            box-shadow: inset 0 -3px 0 rgba(0,0,0,0.2), 0 2px 0 rgba(0,0,0,0.15);
+            animation: kq-water 3.2s ease-in-out infinite;
         }
-        .kq-world-pond.p1 { width: 18%; height: 22%; left: 4%; top: 8%; border-radius: 42% 58% 48% 52%; }
-        .kq-world-pond.p2 { width: 11%; height: 13%; left: 58%; top: 42%; }
-        .kq-world-pond.p3 { width: 14%; height: 12%; left: 8%; top: 70%; border-radius: 48% 52% 40% 60%; }
+        @keyframes kq-water {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.12); }
+        }
+        .kq-world-pond.p1 { width: 17%; height: 20%; left: 3%; top: 7%; border-radius: 42% 58% 48% 52%; }
+        .kq-world-pond.p2 { width: 10%; height: 12%; left: 56%; top: 44%; }
+        .kq-world-pond.p3 { width: 13%; height: 11%; left: 6%; top: 72%; border-radius: 48% 52% 40% 60%; }
         .kq-world-tree {
             position: absolute;
-            width: 0.9rem;
-            height: 1.15rem;
-            background: #1d4d1d;
-            border-radius: 50% 50% 40% 40%;
-            box-shadow:
-                0.55rem 0.15rem 0 #166534,
-                -0.45rem 0.2rem 0 #14532d,
-                0 0.55rem 0 -0.15rem #5c3a1e;
+            width: 1rem;
+            height: 1.35rem;
+            z-index: 1;
         }
-        .kq-world-tree.t1 { left: 2%; top: 28%; }
-        .kq-world-tree.t2 { left: 18%; top: 4%; }
-        .kq-world-tree.t3 { left: 72%; top: 6%; }
-        .kq-world-tree.t4 { left: 88%; top: 18%; }
-        .kq-world-tree.t5 { left: 92%; top: 48%; }
-        .kq-world-tree.t6 { left: 84%; top: 86%; }
-        .kq-world-tree.t7 { left: 3%; top: 88%; }
-        .kq-world-tree.t8 { left: 40%; top: 3%; }
-        .kq-world-fence {
+        .kq-world-tree::before {
+            content: '';
             position: absolute;
-            height: 0.28rem;
-            background: repeating-linear-gradient(90deg, #8b5a2b 0 6px, #5c3a1e 6px 8px);
-            border-top: 1px solid #c4a574;
+            left: 50%;
+            bottom: 0.2rem;
+            width: 0.28rem;
+            height: 0.45rem;
+            margin-left: -0.14rem;
+            background: #5c3a1e;
+        }
+        .kq-world-tree::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0.45rem;
+            width: 1rem;
+            height: 1rem;
+            margin-left: -0.5rem;
+            background: #166534;
+            clip-path: polygon(50% 0, 100% 78%, 78% 78%, 100% 100%, 0 100%, 22% 78%, 0 78%);
+            box-shadow: 0.35rem 0.1rem 0 -0.05rem #14532d;
+        }
+        .kq-world-tree.t1 { left: 1%; top: 26%; }
+        .kq-world-tree.t2 { left: 16%; top: 2%; }
+        .kq-world-tree.t3 { left: 70%; top: 3%; }
+        .kq-world-tree.t4 { left: 90%; top: 14%; }
+        .kq-world-tree.t5 { left: 94%; top: 42%; }
+        .kq-world-tree.t6 { left: 86%; top: 84%; }
+        .kq-world-tree.t7 { left: 1%; top: 86%; }
+        .kq-world-tree.t8 { left: 38%; top: 1%; }
+        .kq-world-tree.t9 { left: 96%; top: 70%; }
+        .kq-world-tree.t10 { left: 24%; top: 90%; }
+        .kq-world-tree.t11 { left: 60%; top: 2%; }
+        .kq-world-tree.t12 { left: 8%; top: 48%; }
+        .kq-world-flower {
+            position: absolute;
+            width: 0.45rem;
+            height: 0.45rem;
+            border-radius: 50%;
+            background: #c084fc;
+            box-shadow: 0.5rem 0.15rem 0 #f9a8d4, -0.35rem 0.25rem 0 #fff;
             opacity: 0.9;
         }
-        .kq-world-fence.f1 { width: 14%; left: 62%; top: 22%; }
-        .kq-world-fence.f2 { width: 10%; left: 78%; top: 68%; }
+        .kq-world-flower.fl1 { left: 34%; top: 34%; }
+        .kq-world-flower.fl2 { left: 64%; top: 28%; }
+        .kq-world-flower.fl3 { left: 22%; top: 62%; }
+        .kq-world-rock {
+            position: absolute;
+            width: 0.85rem;
+            height: 0.5rem;
+            border-radius: 40% 50% 30% 40%;
+            background: linear-gradient(#9ca3af, #4b5563);
+            border: 1px solid #374151;
+        }
+        .kq-world-rock.r1 { left: 40%; top: 70%; }
+        .kq-world-rock.r2 { left: 78%; top: 52%; }
+        .kq-world-fence {
+            position: absolute;
+            height: 0.32rem;
+            background: repeating-linear-gradient(90deg, #a16207 0 7px, #5c3a1e 7px 9px);
+            border-top: 1px solid #fbbf24;
+            opacity: 0.95;
+        }
+        .kq-world-fence.f1 { width: 13%; left: 63%; top: 20%; }
+        .kq-world-fence.f2 { width: 11%; left: 76%; top: 66%; }
         .kq-world-crate {
             position: absolute;
-            width: 0.7rem;
-            height: 0.55rem;
-            background: linear-gradient(#c47a3a, #8b4513);
+            width: 0.72rem;
+            height: 0.58rem;
+            background: linear-gradient(#d97706, #92400e);
             border: 1px solid #5c2e0a;
-            box-shadow: 0.55rem 0 0 #a65c28;
+            box-shadow: 0.58rem 0 0 #b45309;
         }
-        .kq-world-crate.c1 { left: 28%; top: 78%; }
-        .kq-world-crate.c2 { left: 70%; top: 82%; }
+        .kq-world-crate.c1 { left: 30%; top: 80%; }
+        .kq-world-crate.c2 { left: 72%; top: 84%; }
         .kq-world-well {
             position: absolute;
-            left: 48%;
-            top: 48%;
-            width: 1.1rem;
-            height: 1.1rem;
-            margin-left: -0.55rem;
-            margin-top: -0.55rem;
+            left: 49%;
+            top: 50%;
+            width: 1.2rem;
+            height: 1.2rem;
+            margin-left: -0.6rem;
+            margin-top: -0.6rem;
             border-radius: 50%;
-            background: radial-gradient(circle at 40% 40%, #64748b, #1e293b 70%);
-            border: 2px solid #94a3b8;
-            box-shadow: 0 0 0 2px #475569;
+            background: radial-gradient(circle at 40% 35%, #94a3b8, #1e293b 72%);
+            border: 2px solid #cbd5e1;
+            box-shadow: 0 0 0 2px #475569, 0 2px 0 #000;
             z-index: 1;
         }
         .kq-world-paths {
@@ -295,23 +360,30 @@
         }
         .kq-world-paths .road {
             fill: none;
-            stroke: #c4a574;
-            stroke-width: 5.2;
+            stroke: #d2b48c;
+            stroke-width: 4.6;
             stroke-linecap: round;
             stroke-linejoin: round;
         }
         .kq-world-paths .road-edge {
             fill: none;
             stroke: #8b6914;
-            stroke-width: 6.4;
+            stroke-width: 6.2;
             stroke-linecap: round;
             stroke-linejoin: round;
-            opacity: 0.55;
+            opacity: 0.65;
+        }
+        .kq-world-paths .road-dash {
+            fill: none;
+            stroke: rgba(255,255,255,0.22);
+            stroke-width: 1.1;
+            stroke-dasharray: 2 4;
+            stroke-linecap: round;
         }
         .kq-world-place {
             position: absolute;
-            transform: translate(-50%, -78%);
-            width: 5rem;
+            transform: translate(-50%, -82%);
+            width: 5.2rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -327,8 +399,12 @@
             outline: 2px solid #facc15;
             outline-offset: 3px;
         }
+        .kq-world-place:hover .kq-world-building {
+            filter: brightness(1.12);
+        }
         .kq-world-place.is-here .kq-world-pad {
-            box-shadow: 0 0 0 3px #facc15, 0 0 12px rgba(250,204,21,0.55);
+            box-shadow: 0 0 0 3px #facc15, 0 0 14px rgba(250,204,21,0.65);
+            animation: kq-pad-pulse 1.2s ease-in-out infinite;
         }
         .kq-world-place.is-here .kq-world-building {
             box-shadow: 0 0 0 2px #facc15, 2px 3px 0 #000;
@@ -337,160 +413,201 @@
             background: radial-gradient(circle at 50% 40%, #86efac, #166534 70%);
             border-color: #4ade80;
         }
+        @keyframes kq-pad-pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
         .kq-world-pad {
-            width: 3.4rem;
-            height: 1.15rem;
-            margin-top: -0.15rem;
+            width: 3.5rem;
+            height: 1.05rem;
+            margin-top: -0.1rem;
             border-radius: 50%;
-            background: radial-gradient(circle at 50% 40%, #e7d3a8, #a67c3a 68%, #6b4a1e 100%);
+            background: radial-gradient(circle at 50% 35%, #ecd9b0, #a67c3a 65%, #6b4a1e 100%);
             border: 2px solid #5c3a1e;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 0 rgba(0,0,0,0.25);
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 3px 0 rgba(0,0,0,0.28);
             z-index: 0;
         }
         .kq-world-building {
             position: relative;
-            width: 3.1rem;
-            height: 2.55rem;
+            width: 3.15rem;
+            height: 2.65rem;
             border: 2px solid #1a1208;
-            border-radius: 3px 3px 2px 2px;
+            border-radius: 2px;
             display: grid;
             place-items: center;
             overflow: visible;
             image-rendering: pixelated;
-            box-shadow: 2px 3px 0 rgba(0,0,0,0.35);
+            box-shadow: 2px 3px 0 rgba(0,0,0,0.4);
             z-index: 1;
-            margin-bottom: -0.55rem;
+            margin-bottom: -0.45rem;
         }
         .kq-world-building::before {
             content: '';
             position: absolute;
-            left: -0.35rem;
-            right: -0.35rem;
-            top: -0.7rem;
-            height: 0.85rem;
+            left: -0.4rem;
+            right: -0.4rem;
+            top: -0.78rem;
+            height: 0.95rem;
             background: #5c3a1e;
-            clip-path: polygon(8% 100%, 50% 0, 92% 100%);
-            border-bottom: 2px solid #3a2410;
+            clip-path: polygon(6% 100%, 50% 0, 94% 100%);
+            filter: drop-shadow(0 1px 0 #3a2410);
+        }
+        .kq-world-building::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0.12rem;
+            width: 0.7rem;
+            height: 0.85rem;
+            margin-left: -0.35rem;
+            background: linear-gradient(#3f2a14, #1a1208);
+            border: 1px solid #000;
+            box-shadow: -0.85rem -0.35rem 0 -0.12rem #7dd3fc;
         }
         .kq-world-building.terrain-camp {
-            background: linear-gradient(#8b5a2b, #5c3a1e);
+            background: linear-gradient(#a16207, #5c3a1e);
         }
         .kq-world-building.terrain-camp::before { background: #3f2a14; }
         .kq-world-building.terrain-grass {
-            background: linear-gradient(#6b8f3a, #3d5c24);
+            background: linear-gradient(#65a30d, #3f6212);
         }
-        .kq-world-building.terrain-grass::before { background: #4a6b28; }
+        .kq-world-building.terrain-grass::before { background: #4d7c0f; }
         .kq-world-building.terrain-forest {
-            background: linear-gradient(#d4a017, #8b6914);
+            background: linear-gradient(#eab308, #a16207);
         }
-        .kq-world-building.terrain-forest::before { background: #c4a574; }
+        .kq-world-building.terrain-forest::before { background: #ca8a04; }
         .kq-world-building.terrain-cave {
-            background: linear-gradient(#6b7280, #374151);
+            background: linear-gradient(#9ca3af, #374151);
         }
-        .kq-world-building.terrain-cave::before { background: #4b5563; }
+        .kq-world-building.terrain-cave::before { background: #6b7280; }
         .kq-world-building.terrain-maze {
-            background: linear-gradient(#7c3aed, #4c1d95);
+            background: linear-gradient(#8b5cf6, #4c1d95);
         }
-        .kq-world-building.terrain-maze::before { background: #5b21b6; }
+        .kq-world-building.terrain-maze::before { background: #6d28d9; }
         .kq-world-building.terrain-wet {
-            background: linear-gradient(#0ea5e9, #0369a1);
+            background: linear-gradient(#38bdf8, #0369a1);
         }
         .kq-world-building.terrain-wet::before { background: #0284c7; }
         .kq-world-building.terrain-peak {
-            background: linear-gradient(#ef4444, #7f1d1d);
+            background: linear-gradient(#f87171, #7f1d1d);
         }
-        .kq-world-building.terrain-peak::before { background: #991b1b; }
-        .kq-world-building svg { width: 1.85rem; height: auto; image-rendering: pixelated; margin-top: 0.2rem; }
+        .kq-world-building.terrain-peak::before { background: #b91c1c; }
+        .kq-world-building svg { width: 1.7rem; height: auto; image-rendering: pixelated; margin-top: 0.05rem; z-index: 1; position: relative; }
         .kq-world-building .camp-glyph {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             font-weight: 900;
-            color: #fb923c;
+            color: #fdba74;
             line-height: 1;
-            margin-top: 0.15rem;
+            margin-top: 0.05rem;
             text-shadow: 1px 1px 0 #000;
+            z-index: 1;
+            position: relative;
         }
         .kq-world-label {
-            font-size: 0.68rem;
+            font-size: 0.66rem;
             font-weight: 900;
             text-align: center;
             line-height: 1.15;
-            color: #fff;
+            color: #fffef5;
             text-shadow: 0 1px 0 #000, 1px 1px 0 #000, -1px 0 0 #000;
-            max-width: 5.2rem;
-            background: rgba(0,0,0,0.45);
+            max-width: 5.4rem;
+            background: rgba(15, 23, 12, 0.72);
+            border: 1px solid rgba(255,255,255,0.35);
             border-radius: 3px;
-            padding: 0.08rem 0.25rem;
+            padding: 0.1rem 0.28rem;
+            margin-top: 0.2rem;
         }
         .kq-world-num {
             position: absolute;
-            top: -0.95rem;
-            left: 0.05rem;
-            background: #000;
+            top: -1.05rem;
+            left: 0.1rem;
+            background: #111;
             border: 1px solid #facc15;
             color: #facc15;
             font-size: 0.65rem;
             font-weight: 900;
             border-radius: 4px;
-            padding: 0 0.25rem;
+            padding: 0 0.28rem;
             z-index: 3;
+            box-shadow: 1px 1px 0 #000;
         }
         .kq-world-hero {
             position: absolute;
             z-index: 5;
-            width: 1.45rem;
-            height: 1.45rem;
-            margin-left: -0.7rem;
-            margin-top: -0.2rem;
-            border: 2px solid #fff;
-            border-radius: 3px;
+            width: 1.2rem;
+            height: 1.55rem;
+            margin-left: -0.6rem;
+            margin-top: -0.85rem;
+            border: 0;
+            border-radius: 0;
+            background:
+                linear-gradient(#fde68a 0 28%, transparent 28%),
+                linear-gradient(90deg, transparent 28%, #3b82f6 28% 72%, transparent 72%) 0 28% / 100% 42%,
+                linear-gradient(90deg, #1e3a5f 20% 38%, transparent 38% 62%, #1e3a5f 62% 80%) 0 70% / 100% 30%;
+            background-repeat: no-repeat;
+            color: transparent;
+            font-size: 0;
+            transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), top 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: none;
+            pointer-events: none;
+            filter: drop-shadow(1px 1px 0 #000);
+        }
+        .kq-world-hero::before {
+            content: '勇';
+            position: absolute;
+            left: 50%;
+            top: -1.05rem;
+            transform: translateX(-50%);
             background: #facc15;
             color: #000;
-            font-size: 0.68rem;
+            border: 1px solid #fff;
+            border-radius: 3px;
+            font-size: 0.62rem;
             font-weight: 900;
-            display: grid;
-            place-items: center;
-            transition: left 0.5s ease, top 0.5s ease;
-            box-shadow: 0 2px 0 #000;
-            pointer-events: none;
+            line-height: 1;
+            padding: 0.12rem 0.22rem;
+            box-shadow: 1px 1px 0 #000;
         }
         .kq-world-hero::after {
             content: '';
             position: absolute;
             left: 50%;
-            top: 115%;
-            width: 1.8rem;
-            height: 0.55rem;
-            margin-left: -0.9rem;
+            top: 100%;
+            width: 1.7rem;
+            height: 0.5rem;
+            margin-left: -0.85rem;
             border-radius: 50%;
             border: 2px solid #fb923c;
-            background: rgba(251, 146, 60, 0.25);
-            box-shadow: 0 0 8px rgba(251, 146, 60, 0.55);
+            background: rgba(251, 146, 60, 0.28);
+            box-shadow: 0 0 10px rgba(251, 146, 60, 0.55);
         }
         .kq-world-hero.walking {
-            animation: kq-hero-bob 0.35s ease infinite;
+            animation: kq-hero-bob 0.32s ease infinite;
         }
         @keyframes kq-hero-bob {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-3px); }
+            50% { transform: translateY(-4px); }
         }
         .kq-world-now {
             position: absolute;
-            top: 0.45rem;
+            top: 0.55rem;
             left: 50%;
             transform: translateX(-50%);
-            z-index: 6;
-            background: rgba(0,0,0,0.72);
-            border: 2px solid #fff;
-            border-radius: 999px;
-            color: #facc15;
-            font-size: 0.78rem;
+            z-index: 8;
+            background: linear-gradient(#1a1208, #000);
+            border: 2px solid #c4a574;
+            border-radius: 4px;
+            color: #fde68a;
+            font-size: 0.8rem;
             font-weight: 900;
-            padding: 0.2rem 0.75rem;
+            padding: 0.22rem 0.85rem;
             white-space: nowrap;
             pointer-events: none;
-            max-width: 90%;
+            max-width: 92%;
             overflow: hidden;
             text-overflow: ellipsis;
+            box-shadow: inset 0 0 0 1px #5c3a1e, 0 2px 0 #000;
+            letter-spacing: 0.04em;
         }
         .kq-inv-row {
             display: flex;
@@ -1848,6 +1965,15 @@
                         <div class="kq-world-tree t6"></div>
                         <div class="kq-world-tree t7"></div>
                         <div class="kq-world-tree t8"></div>
+                        <div class="kq-world-tree t9"></div>
+                        <div class="kq-world-tree t10"></div>
+                        <div class="kq-world-tree t11"></div>
+                        <div class="kq-world-tree t12"></div>
+                        <div class="kq-world-flower fl1"></div>
+                        <div class="kq-world-flower fl2"></div>
+                        <div class="kq-world-flower fl3"></div>
+                        <div class="kq-world-rock r1"></div>
+                        <div class="kq-world-rock r2"></div>
                         <div class="kq-world-fence f1"></div>
                         <div class="kq-world-fence f2"></div>
                         <div class="kq-world-crate c1"></div>
@@ -1855,8 +1981,9 @@
                         <div class="kq-world-well"></div>
                     </div>
                     <svg class="kq-world-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                        <path class="road-edge" d="M50 92 L50 62 L28 48 L18 30 M50 62 L72 40 L82 28 M50 62 L68 70 L78 78 L88 86 M28 48 L42 58"></path>
-                        <path class="road" d="M50 92 L50 62 L28 48 L18 30 M50 62 L72 40 L82 28 M50 62 L68 70 L78 78 L88 86 M28 48 L42 58"></path>
+                        <path class="road-edge" d="M50 90 C50 78, 50 70, 48 62 C40 54, 30 48, 20 34 C18 30, 17 28, 16 26 M48 62 C58 52, 68 42, 78 32 C80 30, 82 28, 84 26 M48 62 C58 66, 68 72, 78 80 C82 84, 86 88, 90 90 M36 54 C40 56, 44 58, 46 60"></path>
+                        <path class="road" d="M50 90 C50 78, 50 70, 48 62 C40 54, 30 48, 20 34 C18 30, 17 28, 16 26 M48 62 C58 52, 68 42, 78 32 C80 30, 82 28, 84 26 M48 62 C58 66, 68 72, 78 80 C82 84, 86 88, 90 90 M36 54 C40 56, 44 58, 46 60"></path>
+                        <path class="road-dash" d="M50 90 C50 78, 50 70, 48 62 C40 54, 30 48, 20 34 M48 62 C58 52, 68 42, 84 26 M48 62 C58 66, 68 72, 90 90"></path>
                     </svg>
                     <div id="world-place-now" class="kq-world-now">營地</div>
                     <div id="world-places"></div>
@@ -2376,12 +2503,12 @@
 
     const WORLD_PLACES = [
         { id: 'camp', name: '營地', speak: '營地', x: 50, y: 88, terrain: 'camp', iconKind: null, chapterId: null },
-        { id: 'c1', name: '基準鍵草原', speak: '基準鍵草原', x: 18, y: 30, terrain: 'grass', iconKind: 'slime', chapterId: 'c1' },
-        { id: 'c2', name: '上排山林', speak: '上排山林', x: 82, y: 26, terrain: 'forest', iconKind: 'spider', chapterId: 'c2' },
-        { id: 'c3', name: '下排洞窟', speak: '下排洞窟', x: 42, y: 56, terrain: 'cave', iconKind: 'creeper', chapterId: 'c3' },
-        { id: 'c4', name: '全鍵迷宮', speak: '全鍵迷宮', x: 72, y: 40, terrain: 'maze', iconKind: 'dragon', chapterId: 'c4' },
-        { id: 'c5', name: '河童濕地', speak: '河童濕地', x: 68, y: 72, terrain: 'wet', iconKind: 'kappa', chapterId: 'c5' },
-        { id: 'c6', name: '天狗山嶺', speak: '天狗山嶺', x: 88, y: 86, terrain: 'peak', iconKind: 'tengu', chapterId: 'c6' }
+        { id: 'c1', name: '基準鍵草原', speak: '基準鍵草原', x: 16, y: 28, terrain: 'grass', iconKind: 'slime', chapterId: 'c1' },
+        { id: 'c2', name: '上排山林', speak: '上排山林', x: 84, y: 24, terrain: 'forest', iconKind: 'spider', chapterId: 'c2' },
+        { id: 'c3', name: '下排洞窟', speak: '下排洞窟', x: 38, y: 58, terrain: 'cave', iconKind: 'creeper', chapterId: 'c3' },
+        { id: 'c4', name: '全鍵迷宮', speak: '全鍵迷宮', x: 74, y: 38, terrain: 'maze', iconKind: 'dragon', chapterId: 'c4' },
+        { id: 'c5', name: '河童濕地', speak: '河童濕地', x: 70, y: 74, terrain: 'wet', iconKind: 'kappa', chapterId: 'c5' },
+        { id: 'c6', name: '天狗山嶺', speak: '天狗山嶺', x: 90, y: 88, terrain: 'peak', iconKind: 'tengu', chapterId: 'c6' }
     ];
 
     const HOME_LEFT = ['a','s','d','f','g'];

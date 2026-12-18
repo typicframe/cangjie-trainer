@@ -11,7 +11,7 @@
 
 請用「嵌入 → 依網址嵌入」，網址用：
 
-`https://typicframe.github.io/cangjie-trainer/typing-embed.html?v=20261218c`
+`https://typicframe.github.io/cangjie-trainer/typing-embed.html?v=20261218d`
 
 每次大改之後，喺 Sites 改 `?v=` 後面嘅數字（例如 `?v=20261107`），先至會逼瀏覽器同 Sites 重新載入，唔好貼 HTML 程式碼。
 
