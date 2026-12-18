@@ -1658,7 +1658,7 @@
                 <div class="kq-map-head">
                     <button type="button" class="kq-map-back" onclick="goBack()">◀ 返回</button>
                     <h2>世界地圖</h2>
-                    <span id="map-overall-progress" class="kq-map-progress">0/16</span>
+                    <span id="map-overall-progress" class="kq-map-progress">0/36</span>
                 </div>
                 <div class="kq-map-camp">
                     <div class="kq-map-camp-mark" aria-hidden="true">MAP</div>
@@ -1668,7 +1668,7 @@
             <div class="kq-panel" style="padding:0.55rem;">
                 <div id="world-map-board" class="kq-world-board" role="img" aria-label="冒險世界地圖">
                     <svg class="kq-world-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M14 58 C22 40, 28 32, 36 28 C46 22, 52 20, 58 18 C66 28, 70 40, 74 48 C80 58, 84 68, 88 72"></path>
+                        <path d="M10 72 C16 52, 20 42, 26 36 C34 26, 40 20, 46 18 C54 22, 58 30, 62 38 C68 48, 72 54, 76 58 C82 66, 86 74, 92 80"></path>
                     </svg>
                     <div id="world-places"></div>
                     <div id="world-hero" class="kq-world-hero" aria-hidden="true">勇</div>
@@ -1679,7 +1679,7 @@
                 <div class="kq-inv-row" id="map-inventory" aria-label="道具袋"></div>
             </div>
             <div id="map-place-detail" class="kq-panel kq-chapter"></div>
-            <p class="kq-map-hint">←→ 或 1–5 去地方。數字鍵揀關卡。Esc 返回。</p>
+            <p class="kq-map-hint">←→ 或 1–7 去地方。數字鍵揀關卡。Esc 返回。</p>
         </div>
 
         <div id="screen-battlediff" class="hidden w-full max-w-2xl bg-zinc-900 border-2 border-red-500 rounded-2xl p-6 md:p-8 shadow-2xl">
@@ -2186,12 +2186,29 @@
     };
 
     const WORLD_PLACES = [
-        { id: 'camp', name: '營地', speak: '營地', x: 14, y: 58, terrain: 'camp', iconKind: null, chapterId: null },
-        { id: 'c1', name: '基準鍵草原', speak: '基準鍵草原', x: 36, y: 28, terrain: 'grass', iconKind: 'slime', chapterId: 'c1' },
-        { id: 'c2', name: '上排山林', speak: '上排山林', x: 58, y: 18, terrain: 'forest', iconKind: 'spider', chapterId: 'c2' },
-        { id: 'c3', name: '下排洞窟', speak: '下排洞窟', x: 74, y: 48, terrain: 'cave', iconKind: 'creeper', chapterId: 'c3' },
-        { id: 'c4', name: '全鍵迷宮', speak: '全鍵迷宮', x: 88, y: 72, terrain: 'maze', iconKind: 'dragon', chapterId: 'c4' }
+        { id: 'camp', name: '營地', speak: '營地', x: 10, y: 72, terrain: 'camp', iconKind: null, chapterId: null },
+        { id: 'c1', name: '基準鍵草原', speak: '基準鍵草原', x: 26, y: 36, terrain: 'grass', iconKind: 'slime', chapterId: 'c1' },
+        { id: 'c2', name: '上排山林', speak: '上排山林', x: 46, y: 18, terrain: 'forest', iconKind: 'spider', chapterId: 'c2' },
+        { id: 'c3', name: '下排洞窟', speak: '下排洞窟', x: 62, y: 38, terrain: 'cave', iconKind: 'creeper', chapterId: 'c3' },
+        { id: 'c4', name: '全鍵迷宮', speak: '全鍵迷宮', x: 76, y: 58, terrain: 'maze', iconKind: 'dragon', chapterId: 'c4' },
+        { id: 'c5', name: '河童濕地', speak: '河童濕地', x: 86, y: 72, terrain: 'forest', iconKind: 'kappa', chapterId: 'c5' },
+        { id: 'c6', name: '天狗山嶺', speak: '天狗山嶺', x: 92, y: 86, terrain: 'maze', iconKind: 'tengu', chapterId: 'c6' }
     ];
+
+    const HOME_LEFT = ['a','s','d','f','g'];
+    const HOME_RIGHT = ['h','j','k','l',';'];
+    const HOME_BOTH = HOME_LEFT.concat(HOME_RIGHT);
+    const TOP_LEFT = ['q','w','e','r','t'];
+    const TOP_RIGHT = ['y','u','i','o','p'];
+    const TOP_BOTH = TOP_LEFT.concat(TOP_RIGHT);
+    const BOT_LEFT = ['z','x','c','v','b'];
+    const BOT_RIGHT = ['n','m',',','.','/'];
+    const BOT_BOTH = BOT_LEFT.concat(BOT_RIGHT);
+    const LEFT_ALL = HOME_LEFT.concat(TOP_LEFT, BOT_LEFT);
+    const RIGHT_ALL = HOME_RIGHT.concat(TOP_RIGHT, BOT_RIGHT);
+    const FULL_KEYS = LETTER_KEYS.concat([';',',','.','/']);
+    const VOWEL_KEYS = ['a','e','i','o','u'];
+    const INNER_KEYS = ['f','g','h','j'];
 
     const ADVENTURE_CHAPTERS = [
         {
@@ -2199,10 +2216,12 @@
             title: '第一章 基準鍵草原',
             desc: '由 ASDF／HJKL 開始學打字，打倒草原之主「史萊姆」！',
             stages: [
-                { id: 'c1-1', code: 'C1-1', label: '左手基準鍵', keys: ['a','s','d','f','g'], waves: 3 },
-                { id: 'c1-2', code: 'C1-2', label: '右手基準鍵', keys: ['h','j','k','l',';'], waves: 3 },
-                { id: 'c1-3', code: 'C1-3', label: '雙手基準鍵', keys: ['a','s','d','f','g','h','j','k','l',';'], waves: 4 },
-                { id: 'c1-boss', code: 'BOSS', label: '草原之主・史萊姆', keys: ['a','s','d','f','g','h','j','k','l',';'], waves: 1, boss: true, bossKind: 'slime', bossHp: 10 }
+                { id: 'c1-1', code: 'C1-1', label: '左手基準鍵', keys: HOME_LEFT, waves: 3 },
+                { id: 'c1-2', code: 'C1-2', label: '右手基準鍵', keys: HOME_RIGHT, waves: 3 },
+                { id: 'c1-3', code: 'C1-3', label: '雙手基準鍵', keys: HOME_BOTH, waves: 4 },
+                { id: 'c1-4', code: 'C1-4', label: '基準鍵快打', keys: HOME_BOTH, waves: 5 },
+                { id: 'c1-5', code: 'C1-5', label: '基準鍵耐力', keys: HOME_BOTH, waves: 6 },
+                { id: 'c1-boss', code: 'BOSS', label: '草原之主・史萊姆', keys: HOME_BOTH, waves: 1, boss: true, bossKind: 'slime', bossHp: 10 }
             ]
         },
         {
@@ -2210,10 +2229,12 @@
             title: '第二章 上排山林',
             desc: '上排鍵位的妖怪好敏捷。打倒山林之主「蜘蛛」！',
             stages: [
-                { id: 'c2-1', code: 'C2-1', label: '左手上排', keys: ['q','w','e','r','t'], waves: 3 },
-                { id: 'c2-2', code: 'C2-2', label: '右手上排', keys: ['y','u','i','o','p'], waves: 3 },
-                { id: 'c2-3', code: 'C2-3', label: '雙手上排', keys: ['q','w','e','r','t','y','u','i','o','p'], waves: 4 },
-                { id: 'c2-boss', code: 'BOSS', label: '山林之主・蜘蛛', keys: ['q','w','e','r','t','y','u','i','o','p'], waves: 1, boss: true, bossKind: 'spider', bossHp: 12 }
+                { id: 'c2-1', code: 'C2-1', label: '左手上排', keys: TOP_LEFT, waves: 3 },
+                { id: 'c2-2', code: 'C2-2', label: '右手上排', keys: TOP_RIGHT, waves: 3 },
+                { id: 'c2-3', code: 'C2-3', label: '雙手上排', keys: TOP_BOTH, waves: 4 },
+                { id: 'c2-4', code: 'C2-4', label: '上排交叉', keys: TOP_BOTH, waves: 5 },
+                { id: 'c2-5', code: 'C2-5', label: '上排耐力', keys: TOP_BOTH, waves: 6 },
+                { id: 'c2-boss', code: 'BOSS', label: '山林之主・蜘蛛', keys: TOP_BOTH, waves: 1, boss: true, bossKind: 'spider', bossHp: 12 }
             ]
         },
         {
@@ -2221,10 +2242,12 @@
             title: '第三章 下排洞窟',
             desc: '下排鍵又暗又窄。打倒洞窟之主「苦力怕」！',
             stages: [
-                { id: 'c3-1', code: 'C3-1', label: '左手下排', keys: ['z','x','c','v','b'], waves: 3 },
-                { id: 'c3-2', code: 'C3-2', label: '右手下排', keys: ['n','m',',','.','/'], waves: 3 },
-                { id: 'c3-3', code: 'C3-3', label: '雙手下排', keys: ['z','x','c','v','b','n','m',',','.','/'], waves: 4 },
-                { id: 'c3-boss', code: 'BOSS', label: '洞窟之主・苦力怕', keys: ['z','x','c','v','b','n','m',',','.','/'], waves: 1, boss: true, bossKind: 'creeper', bossHp: 14 }
+                { id: 'c3-1', code: 'C3-1', label: '左手下排', keys: BOT_LEFT, waves: 3 },
+                { id: 'c3-2', code: 'C3-2', label: '右手下排', keys: BOT_RIGHT, waves: 3 },
+                { id: 'c3-3', code: 'C3-3', label: '雙手下排', keys: BOT_BOTH, waves: 4 },
+                { id: 'c3-4', code: 'C3-4', label: '下排交叉', keys: BOT_BOTH, waves: 5 },
+                { id: 'c3-5', code: 'C3-5', label: '下排耐力', keys: BOT_BOTH, waves: 6 },
+                { id: 'c3-boss', code: 'BOSS', label: '洞窟之主・苦力怕', keys: BOT_BOTH, waves: 1, boss: true, bossKind: 'creeper', bossHp: 14 }
             ]
         },
         {
@@ -2232,10 +2255,38 @@
             title: '第四章 全鍵迷宮',
             desc: '全鍵盤大亂鬥。打倒迷宮之主「終界龍」！',
             stages: [
-                { id: 'c4-1', code: 'C4-1', label: '左手混合', keys: ['a','s','d','f','g','q','w','e','r','t','z','x','c','v','b'], waves: 4 },
-                { id: 'c4-2', code: 'C4-2', label: '右手混合', keys: ['h','j','k','l',';','y','u','i','o','p','n','m',',','.','/'], waves: 4 },
-                { id: 'c4-3', code: 'C4-3', label: '全鍵盤', keys: LETTER_KEYS.concat([';',',','.','/']), waves: 5 },
-                { id: 'c4-boss', code: 'BOSS', label: '迷宮之主・終界龍', keys: LETTER_KEYS.concat([';',',','.','/']), waves: 1, boss: true, bossKind: 'dragon', bossHp: 18 }
+                { id: 'c4-1', code: 'C4-1', label: '左手混合', keys: LEFT_ALL, waves: 4 },
+                { id: 'c4-2', code: 'C4-2', label: '右手混合', keys: RIGHT_ALL, waves: 4 },
+                { id: 'c4-3', code: 'C4-3', label: '全鍵盤', keys: FULL_KEYS, waves: 5 },
+                { id: 'c4-4', code: 'C4-4', label: '左右交替', keys: FULL_KEYS, waves: 6 },
+                { id: 'c4-5', code: 'C4-5', label: '全鍵耐力', keys: FULL_KEYS, waves: 7 },
+                { id: 'c4-boss', code: 'BOSS', label: '迷宮之主・終界龍', keys: FULL_KEYS, waves: 1, boss: true, bossKind: 'dragon', bossHp: 18 }
+            ]
+        },
+        {
+            id: 'c5',
+            title: '第五章 河童濕地',
+            desc: '濕地妖精專門考元音同中間鍵。打倒濕地之主「河童」！',
+            stages: [
+                { id: 'c5-1', code: 'C5-1', label: '元音特訓', keys: VOWEL_KEYS, waves: 4 },
+                { id: 'c5-2', code: 'C5-2', label: '中間四鍵', keys: INNER_KEYS, waves: 4 },
+                { id: 'c5-3', code: 'C5-3', label: '基準加元音', keys: HOME_BOTH.concat(VOWEL_KEYS), waves: 5 },
+                { id: 'c5-4', code: 'C5-4', label: '濕地亂打', keys: HOME_BOTH.concat(TOP_BOTH), waves: 6 },
+                { id: 'c5-5', code: 'C5-5', label: '濕地耐力', keys: FULL_KEYS, waves: 7 },
+                { id: 'c5-boss', code: 'BOSS', label: '濕地之主・河童', keys: FULL_KEYS, waves: 1, boss: true, bossKind: 'kappa', bossHp: 16 }
+            ]
+        },
+        {
+            id: 'c6',
+            title: '第六章 天狗山嶺',
+            desc: '山嶺終盤，鍵位又快又亂。打倒山嶺之主「天狗」！',
+            stages: [
+                { id: 'c6-1', code: 'C6-1', label: '左手終盤', keys: LEFT_ALL, waves: 5 },
+                { id: 'c6-2', code: 'C6-2', label: '右手終盤', keys: RIGHT_ALL, waves: 5 },
+                { id: 'c6-3', code: 'C6-3', label: '三排混合', keys: FULL_KEYS, waves: 6 },
+                { id: 'c6-4', code: 'C6-4', label: '山嶺亂戰', keys: FULL_KEYS, waves: 7 },
+                { id: 'c6-5', code: 'C6-5', label: '終盤耐力', keys: FULL_KEYS, waves: 8 },
+                { id: 'c6-boss', code: 'BOSS', label: '山嶺之主・天狗', keys: FULL_KEYS, waves: 1, boss: true, bossKind: 'tengu', bossHp: 20 }
             ]
         }
     ];
@@ -3312,7 +3363,7 @@
                 const s = findMapStage(id);
                 return s ? `按 ${i + 1} 選擇 ${s.code} ${s.label}` : '';
             }).filter(Boolean).join('。');
-            speakText(`世界地圖。勇者而家喺${place.speak}。道具袋有藥草 ${items.herb} 個，木盾 ${items.shield} 面。用左右方向鍵行去其他地方，到咗會讀出地名。${stageLine || '喺營地可按 1 至 5 行去各地。'} 按 Esc 返回。`, 'zh-HK', cancelPrevious);
+            speakText(`世界地圖。勇者而家喺${place.speak}。道具袋有藥草 ${items.herb} 個，木盾 ${items.shield} 面。用左右方向鍵行去其他地方，到咗會讀出地名。${stageLine || '喺營地可按 1 至 7 行去各地。'} 按 Esc 返回。`, 'zh-HK', cancelPrevious);
         } else if (currentScreen === 'timeset') {
             const timeDesc = tempTimeLimit === 0 ? "不限時" : formatChineseTime(tempTimeLimit);
             speakText(`自訂限時設定頁面。目前設定為 ${timeDesc}。按 1 增加一分鐘，按 2 減少一分鐘，按 3 增加十秒，按 4 減少十秒，按 5 設定不限時。設定後按 Enter 鍵確認，或按 Esc 鍵取消。`, 'zh-HK', cancelPrevious);
