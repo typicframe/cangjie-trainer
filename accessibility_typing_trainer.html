@@ -202,16 +202,88 @@
         .kq-world-board {
             position: relative;
             width: 100%;
-            height: clamp(14rem, 42vw, 18rem);
+            height: clamp(18rem, 58vw, 24rem);
             border-radius: 8px;
             overflow: hidden;
             border: 2px solid #fff;
-            background:
-                radial-gradient(ellipse at 20% 70%, #1a3d1a 0%, transparent 45%),
-                radial-gradient(ellipse at 55% 20%, #14301f 0%, transparent 40%),
-                radial-gradient(ellipse at 80% 55%, #1a1520 0%, transparent 40%),
-                linear-gradient(160deg, #0c1a10 0%, #0a1218 55%, #12101a 100%);
+            background-color: #2f6b2f;
+            background-image:
+                linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px),
+                linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px),
+                repeating-linear-gradient(0deg, #357a35 0 8px, #2f6b2f 8px 16px),
+                repeating-linear-gradient(90deg, #3a823a 0 8px, #2f6b2f 8px 16px);
+            background-size: 12px 12px, 12px 12px, auto, auto;
             image-rendering: pixelated;
+            box-shadow: inset 0 0 0 3px #1a3d1a;
+        }
+        .kq-world-scenery {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        .kq-world-pond {
+            position: absolute;
+            border-radius: 50%;
+            background:
+                radial-gradient(circle at 35% 35%, #7ec8ff 0%, #3b82c4 45%, #1e4d7a 100%);
+            border: 2px solid #245a8a;
+            box-shadow: inset 0 0 0 2px rgba(255,255,255,0.18);
+        }
+        .kq-world-pond.p1 { width: 18%; height: 22%; left: 4%; top: 8%; border-radius: 42% 58% 48% 52%; }
+        .kq-world-pond.p2 { width: 11%; height: 13%; left: 58%; top: 42%; }
+        .kq-world-pond.p3 { width: 14%; height: 12%; left: 8%; top: 70%; border-radius: 48% 52% 40% 60%; }
+        .kq-world-tree {
+            position: absolute;
+            width: 0.9rem;
+            height: 1.15rem;
+            background: #1d4d1d;
+            border-radius: 50% 50% 40% 40%;
+            box-shadow:
+                0.55rem 0.15rem 0 #166534,
+                -0.45rem 0.2rem 0 #14532d,
+                0 0.55rem 0 -0.15rem #5c3a1e;
+        }
+        .kq-world-tree.t1 { left: 2%; top: 28%; }
+        .kq-world-tree.t2 { left: 18%; top: 4%; }
+        .kq-world-tree.t3 { left: 72%; top: 6%; }
+        .kq-world-tree.t4 { left: 88%; top: 18%; }
+        .kq-world-tree.t5 { left: 92%; top: 48%; }
+        .kq-world-tree.t6 { left: 84%; top: 86%; }
+        .kq-world-tree.t7 { left: 3%; top: 88%; }
+        .kq-world-tree.t8 { left: 40%; top: 3%; }
+        .kq-world-fence {
+            position: absolute;
+            height: 0.28rem;
+            background: repeating-linear-gradient(90deg, #8b5a2b 0 6px, #5c3a1e 6px 8px);
+            border-top: 1px solid #c4a574;
+            opacity: 0.9;
+        }
+        .kq-world-fence.f1 { width: 14%; left: 62%; top: 22%; }
+        .kq-world-fence.f2 { width: 10%; left: 78%; top: 68%; }
+        .kq-world-crate {
+            position: absolute;
+            width: 0.7rem;
+            height: 0.55rem;
+            background: linear-gradient(#c47a3a, #8b4513);
+            border: 1px solid #5c2e0a;
+            box-shadow: 0.55rem 0 0 #a65c28;
+        }
+        .kq-world-crate.c1 { left: 28%; top: 78%; }
+        .kq-world-crate.c2 { left: 70%; top: 82%; }
+        .kq-world-well {
+            position: absolute;
+            left: 48%;
+            top: 48%;
+            width: 1.1rem;
+            height: 1.1rem;
+            margin-left: -0.55rem;
+            margin-top: -0.55rem;
+            border-radius: 50%;
+            background: radial-gradient(circle at 40% 40%, #64748b, #1e293b 70%);
+            border: 2px solid #94a3b8;
+            box-shadow: 0 0 0 2px #475569;
+            z-index: 1;
         }
         .kq-world-paths {
             position: absolute;
@@ -219,22 +291,31 @@
             width: 100%;
             height: 100%;
             pointer-events: none;
+            z-index: 1;
         }
-        .kq-world-paths path {
+        .kq-world-paths .road {
             fill: none;
-            stroke: rgba(250, 204, 21, 0.55);
-            stroke-width: 3;
-            stroke-dasharray: 6 5;
+            stroke: #c4a574;
+            stroke-width: 5.2;
             stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .kq-world-paths .road-edge {
+            fill: none;
+            stroke: #8b6914;
+            stroke-width: 6.4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.55;
         }
         .kq-world-place {
             position: absolute;
-            transform: translate(-50%, -50%);
-            width: 4.6rem;
+            transform: translate(-50%, -70%);
+            width: 4.8rem;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.2rem;
+            gap: 0.15rem;
             background: transparent;
             border: 0;
             padding: 0;
@@ -246,48 +327,88 @@
             outline: 2px solid #facc15;
             outline-offset: 3px;
         }
-        .kq-world-place.is-here .kq-world-pin {
-            border-color: #facc15;
-            box-shadow: 0 0 0 2px #facc15;
+        .kq-world-place.is-here .kq-world-building {
+            box-shadow: 0 0 0 2px #facc15, 2px 3px 0 #000;
         }
-        .kq-world-place.is-cleared .kq-world-pin {
-            border-color: #4ade80;
+        .kq-world-place.is-cleared .kq-world-building {
+            outline: 2px solid #4ade80;
         }
-        .kq-world-pin {
-            width: 3.2rem;
-            height: 3.2rem;
-            border: 2px solid #fff;
-            border-radius: 8px;
+        .kq-world-building {
+            position: relative;
+            width: 3.1rem;
+            height: 2.55rem;
+            border: 2px solid #1a1208;
+            border-radius: 3px 3px 2px 2px;
             display: grid;
             place-items: center;
-            background: #000;
-            overflow: hidden;
+            overflow: visible;
             image-rendering: pixelated;
+            box-shadow: 2px 3px 0 rgba(0,0,0,0.35);
         }
-        .kq-world-pin.terrain-camp { background: linear-gradient(#3f2a14, #1a1208); }
-        .kq-world-pin.terrain-grass { background: linear-gradient(#1d4d1d, #0c220c); }
-        .kq-world-pin.terrain-forest { background: linear-gradient(#14532d, #052e16); }
-        .kq-world-pin.terrain-cave { background: linear-gradient(#3f3f46, #18181b); }
-        .kq-world-pin.terrain-maze { background: linear-gradient(#4c1d95, #1e1033); }
-        .kq-world-pin svg { width: 2.4rem; height: auto; image-rendering: pixelated; }
-        .kq-world-pin .camp-glyph {
-            font-size: 1.35rem;
+        .kq-world-building::before {
+            content: '';
+            position: absolute;
+            left: -0.35rem;
+            right: -0.35rem;
+            top: -0.7rem;
+            height: 0.85rem;
+            background: #5c3a1e;
+            clip-path: polygon(8% 100%, 50% 0, 92% 100%);
+            border-bottom: 2px solid #3a2410;
+        }
+        .kq-world-building.terrain-camp {
+            background: linear-gradient(#8b5a2b, #5c3a1e);
+        }
+        .kq-world-building.terrain-camp::before { background: #3f2a14; }
+        .kq-world-building.terrain-grass {
+            background: linear-gradient(#6b8f3a, #3d5c24);
+        }
+        .kq-world-building.terrain-grass::before { background: #4a6b28; }
+        .kq-world-building.terrain-forest {
+            background: linear-gradient(#d4a017, #8b6914);
+        }
+        .kq-world-building.terrain-forest::before { background: #c4a574; }
+        .kq-world-building.terrain-cave {
+            background: linear-gradient(#6b7280, #374151);
+        }
+        .kq-world-building.terrain-cave::before { background: #4b5563; }
+        .kq-world-building.terrain-maze {
+            background: linear-gradient(#7c3aed, #4c1d95);
+        }
+        .kq-world-building.terrain-maze::before { background: #5b21b6; }
+        .kq-world-building.terrain-wet {
+            background: linear-gradient(#0ea5e9, #0369a1);
+        }
+        .kq-world-building.terrain-wet::before { background: #0284c7; }
+        .kq-world-building.terrain-peak {
+            background: linear-gradient(#ef4444, #7f1d1d);
+        }
+        .kq-world-building.terrain-peak::before { background: #991b1b; }
+        .kq-world-building svg { width: 1.85rem; height: auto; image-rendering: pixelated; margin-top: 0.2rem; }
+        .kq-world-building .camp-glyph {
+            font-size: 1.1rem;
             font-weight: 900;
             color: #fb923c;
             line-height: 1;
+            margin-top: 0.15rem;
+            text-shadow: 1px 1px 0 #000;
         }
         .kq-world-label {
-            font-size: 0.72rem;
-            font-weight: 800;
+            font-size: 0.68rem;
+            font-weight: 900;
             text-align: center;
-            line-height: 1.2;
-            text-shadow: 0 1px 0 #000, 1px 1px 0 #000;
-            max-width: 5.5rem;
+            line-height: 1.15;
+            color: #fff;
+            text-shadow: 0 1px 0 #000, 1px 1px 0 #000, -1px 0 0 #000;
+            max-width: 5.2rem;
+            background: rgba(0,0,0,0.45);
+            border-radius: 3px;
+            padding: 0.08rem 0.25rem;
         }
         .kq-world-num {
             position: absolute;
-            top: -0.35rem;
-            left: -0.15rem;
+            top: -0.95rem;
+            left: 0.05rem;
             background: #000;
             border: 1px solid #facc15;
             color: #facc15;
@@ -300,19 +421,19 @@
         .kq-world-hero {
             position: absolute;
             z-index: 5;
-            width: 1.55rem;
-            height: 1.55rem;
-            margin-left: -0.75rem;
-            margin-top: -2.55rem;
+            width: 1.45rem;
+            height: 1.45rem;
+            margin-left: -0.7rem;
+            margin-top: -0.35rem;
             border: 2px solid #fff;
-            border-radius: 4px;
+            border-radius: 3px;
             background: #facc15;
             color: #000;
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 900;
             display: grid;
             place-items: center;
-            transition: left 0.45s ease, top 0.45s ease;
+            transition: left 0.5s ease, top 0.5s ease;
             box-shadow: 0 2px 0 #000;
             pointer-events: none;
         }
@@ -1666,9 +1787,28 @@
                 </div>
             </div>
             <div class="kq-panel" style="padding:0.55rem;">
-                <div id="world-map-board" class="kq-world-board" role="img" aria-label="冒險世界地圖">
+                <div id="world-map-board" class="kq-world-board" role="img" aria-label="冒險世界地圖，俯視村莊地形">
+                    <div class="kq-world-scenery" aria-hidden="true">
+                        <div class="kq-world-pond p1"></div>
+                        <div class="kq-world-pond p2"></div>
+                        <div class="kq-world-pond p3"></div>
+                        <div class="kq-world-tree t1"></div>
+                        <div class="kq-world-tree t2"></div>
+                        <div class="kq-world-tree t3"></div>
+                        <div class="kq-world-tree t4"></div>
+                        <div class="kq-world-tree t5"></div>
+                        <div class="kq-world-tree t6"></div>
+                        <div class="kq-world-tree t7"></div>
+                        <div class="kq-world-tree t8"></div>
+                        <div class="kq-world-fence f1"></div>
+                        <div class="kq-world-fence f2"></div>
+                        <div class="kq-world-crate c1"></div>
+                        <div class="kq-world-crate c2"></div>
+                        <div class="kq-world-well"></div>
+                    </div>
                     <svg class="kq-world-paths" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                        <path d="M10 72 C16 52, 20 42, 26 36 C34 26, 40 20, 46 18 C54 22, 58 30, 62 38 C68 48, 72 54, 76 58 C82 66, 86 74, 92 80"></path>
+                        <path class="road-edge" d="M50 92 L50 62 L28 48 L18 30 M50 62 L72 40 L82 28 M50 62 L68 70 L78 78 L88 86 M28 48 L42 58"></path>
+                        <path class="road" d="M50 92 L50 62 L28 48 L18 30 M50 62 L72 40 L82 28 M50 62 L68 70 L78 78 L88 86 M28 48 L42 58"></path>
                     </svg>
                     <div id="world-places"></div>
                     <div id="world-hero" class="kq-world-hero" aria-hidden="true">勇</div>
@@ -2186,13 +2326,13 @@
     };
 
     const WORLD_PLACES = [
-        { id: 'camp', name: '營地', speak: '營地', x: 10, y: 72, terrain: 'camp', iconKind: null, chapterId: null },
-        { id: 'c1', name: '基準鍵草原', speak: '基準鍵草原', x: 26, y: 36, terrain: 'grass', iconKind: 'slime', chapterId: 'c1' },
-        { id: 'c2', name: '上排山林', speak: '上排山林', x: 46, y: 18, terrain: 'forest', iconKind: 'spider', chapterId: 'c2' },
-        { id: 'c3', name: '下排洞窟', speak: '下排洞窟', x: 62, y: 38, terrain: 'cave', iconKind: 'creeper', chapterId: 'c3' },
-        { id: 'c4', name: '全鍵迷宮', speak: '全鍵迷宮', x: 76, y: 58, terrain: 'maze', iconKind: 'dragon', chapterId: 'c4' },
-        { id: 'c5', name: '河童濕地', speak: '河童濕地', x: 86, y: 72, terrain: 'forest', iconKind: 'kappa', chapterId: 'c5' },
-        { id: 'c6', name: '天狗山嶺', speak: '天狗山嶺', x: 92, y: 86, terrain: 'maze', iconKind: 'tengu', chapterId: 'c6' }
+        { id: 'camp', name: '營地', speak: '營地', x: 50, y: 88, terrain: 'camp', iconKind: null, chapterId: null },
+        { id: 'c1', name: '基準鍵草原', speak: '基準鍵草原', x: 18, y: 30, terrain: 'grass', iconKind: 'slime', chapterId: 'c1' },
+        { id: 'c2', name: '上排山林', speak: '上排山林', x: 82, y: 26, terrain: 'forest', iconKind: 'spider', chapterId: 'c2' },
+        { id: 'c3', name: '下排洞窟', speak: '下排洞窟', x: 42, y: 56, terrain: 'cave', iconKind: 'creeper', chapterId: 'c3' },
+        { id: 'c4', name: '全鍵迷宮', speak: '全鍵迷宮', x: 72, y: 40, terrain: 'maze', iconKind: 'dragon', chapterId: 'c4' },
+        { id: 'c5', name: '河童濕地', speak: '河童濕地', x: 68, y: 72, terrain: 'wet', iconKind: 'kappa', chapterId: 'c5' },
+        { id: 'c6', name: '天狗山嶺', speak: '天狗山嶺', x: 88, y: 86, terrain: 'peak', iconKind: 'tengu', chapterId: 'c6' }
     ];
 
     const HOME_LEFT = ['a','s','d','f','g'];
@@ -2601,7 +2741,7 @@
                 : '<span class="camp-glyph">營</span>';
             btn.innerHTML = `
                 <span class="kq-world-num">${index + 1}</span>
-                <span class="kq-world-pin terrain-${place.terrain}">${pinInner}</span>
+                <span class="kq-world-building terrain-${place.terrain}">${pinInner}</span>
                 <span class="kq-world-label">${place.name}</span>
             `;
             btn.addEventListener('click', () => travelToPlace(place.id));
